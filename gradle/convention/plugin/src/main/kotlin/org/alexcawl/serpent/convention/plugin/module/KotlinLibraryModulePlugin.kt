@@ -1,10 +1,15 @@
 package org.alexcawl.serpent.convention.plugin.module
 
+import org.alexcawl.serpent.convention.plugin.BasePlugin
+import org.alexcawl.serpent.convention.plugin.extensionPlugin
 import org.gradle.api.Project
 
-public class KotlinLibraryModulePlugin : ModulePlugin() {
+public class KotlinLibraryModulePlugin : BasePlugin() {
     override fun Project.execute() {
-        plugins.apply(KOTLIN_MULTIPLATFORM_PLUGIN_ID)
-        plugins.apply(ANDROID_LIBRARY_PLUGIN_ID)
+        extensionPlugin<BaseModuleExtension, BaseModulePlugin>(extensionName = "module") {
+            moduleType = ModuleType.LIBRARY
+            composeMode = ComposeMode.DISABLED
+            kmpTargets = enabledKmpTargets
+        }
     }
 }

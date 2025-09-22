@@ -25,7 +25,9 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
 
 internal class AndroidConfigurationPlugin : ConfigurationPlugin() {
     override fun Project.execute() {
+        val moduleName: String = this.name
         androidConfiguration {
+            namespace = moduleName
             compileSdk = compileSdkValue
             ndkVersion = ndkVersionValue
 
@@ -87,13 +89,13 @@ internal class AndroidConfigurationPlugin : ConfigurationPlugin() {
             }
 
             buildTypes {
-                getByName("debug") {
+                debug {
                     isMinifyEnabled = false
                     isDebuggable = true
                     applicationIdSuffix = ".debug"
                 }
 
-                getByName("release") {
+                release {
                     isMinifyEnabled = true
                     multiDexEnabled = true
                     isShrinkResources = true
@@ -107,7 +109,6 @@ internal class AndroidConfigurationPlugin : ConfigurationPlugin() {
 
         kotlinMultiplatformConfiguration {
             androidTarget {
-                publishLibraryVariants("release")
                 compilerOptions {
                     jvmTarget.set(javaCompileTargetVersionValue.toJvmTarget())
                 }

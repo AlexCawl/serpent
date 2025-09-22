@@ -14,15 +14,22 @@ public inline fun Project.androidConfiguration(block: AndroidExtensions.() -> Un
 }
 
 public inline fun Project.androidLibraryConfiguration(block: LibraryExtension.() -> Unit) {
-    when (val libraryExtension: LibraryExtension? = androidExtension as? LibraryExtension) {
+    when (val extension: AndroidExtensions? = androidExtension) {
         null -> logger.warn("Android library plugin is not applied for ${project.name}")
-        else -> block(libraryExtension)
+        else -> when (val libraryExtension: LibraryExtension? = extension as? LibraryExtension) {
+            null -> Unit
+            else -> libraryExtension.block()
+        }
     }
 }
 
 public inline fun Project.androidApplicationConfiguration(block: ApplicationExtension.() -> Unit) {
-    when (val applicationExtension: ApplicationExtension? = androidExtension as? ApplicationExtension) {
+    when (val extension: AndroidExtensions? = androidExtension) {
         null -> logger.warn("Android application plugin is not applied for ${project.name}")
-        else -> block(applicationExtension)
+        else -> when (val applicationExtension: ApplicationExtension? =
+            extension as? ApplicationExtension) {
+            null -> Unit
+            else -> applicationExtension.block()
+        }
     }
 }
