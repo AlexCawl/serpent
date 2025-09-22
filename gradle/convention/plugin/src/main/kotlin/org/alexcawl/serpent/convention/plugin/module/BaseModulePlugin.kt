@@ -11,6 +11,7 @@ import org.alexcawl.serpent.convention.plugin.configuration.LinuxConfigurationPl
 import org.alexcawl.serpent.convention.plugin.configuration.MacosConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.MingwConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.WasmJsConfigurationPlugin
+import org.alexcawl.serpent.convention.plugin.extensionPlugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -33,6 +34,9 @@ internal class BaseModulePlugin : ExtensionPlugin<BaseModuleExtension>() {
             ComposeMode.ENABLED -> {
                 plugins.apply(COMPOSE_MULTIPLATFORM_PLUGIN_ID)
                 plugins.apply(COMPOSE_COMPILER_PLUGIN_ID)
+                extensionPlugin<ComposeConfigurationExtension, ComposeConfigurationPlugin>(extensionName = "composeConfiguration") {
+                    moduleType = extension.moduleType
+                }
             }
         }
 

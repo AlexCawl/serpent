@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalComposeLibrary::class)
 
-package org.alexcawl.serpent.convention.plugin.configuration
+package org.alexcawl.serpent.convention.plugin.module
 
 import org.alexcawl.serpent.convention.common.androidMainDependencies
 import org.alexcawl.serpent.convention.common.commonMainDependencies
@@ -8,32 +8,24 @@ import org.alexcawl.serpent.convention.common.commonTestDependencies
 import org.alexcawl.serpent.convention.common.configuration.androidConfiguration
 import org.alexcawl.serpent.convention.common.jvmMainDependencies
 import org.alexcawl.serpent.convention.common.libs
-import org.alexcawl.serpent.convention.plugin.configuration.ComposeConfigurationPluginExtension.ModuleType
+import org.alexcawl.serpent.convention.plugin.ExtensionPlugin
 import org.alexcawl.serpent.convention.plugin.skikoNativeDistribution
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.apply
-import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.create
 import org.gradle.kotlin.dsl.findByType
 import org.jetbrains.compose.ComposePlugin
 import org.jetbrains.compose.ExperimentalComposeLibrary
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import kotlin.reflect.KClass
 
-internal interface ComposeConfigurationPluginExtension {
+internal interface ComposeConfigurationExtension {
     var moduleType: ModuleType
-
-    enum class ModuleType {
-        LIBRARY,
-        APPLICATION,
-    }
 }
 
-internal class ComposeConfigurationPlugin : ExtensionConfigurationPlugin<ComposeConfigurationPluginExtension>() {
-    override val extensionType: KClass<ComposeConfigurationPluginExtension>
-        get() = ComposeConfigurationPluginExtension::class
+internal class ComposeConfigurationPlugin : ExtensionPlugin<ComposeConfigurationExtension>() {
+    override val extensionType: KClass<ComposeConfigurationExtension>
+        get() = ComposeConfigurationExtension::class
 
-    override fun Project.execute(extension: ComposeConfigurationPluginExtension) {
+    override fun Project.execute(extension: ComposeConfigurationExtension) {
         val moduleType: ModuleType = extension.moduleType
         val composePluginDependencies: ComposePlugin.Dependencies? = compose
         if (composePluginDependencies == null) {
@@ -76,15 +68,4 @@ internal class ComposeConfigurationPlugin : ExtensionConfigurationPlugin<Compose
         get() = extensions.findByType<KotlinMultiplatformExtension>()
             ?.extensions
             ?.getByName("compose") as? ComposePlugin.Dependencies
-
-    internal companion object Installer {
-        fun install(target: Project, configuration: ComposeConfigurationPluginExtension.() -> Unit) {
-            target.extensions.create<ComposeConfigurationPluginExtension>(
-                name = ComposeConfigurationPluginExtension::class.simpleName!!,
-                type = ComposeConfigurationPluginExtension::class,
-            )
-            target.configure<ComposeConfigurationPluginExtension>(configuration = configuration)
-            target.plugins.apply(ComposeConfigurationPlugin::class)
-        }
-    }
 }
