@@ -1,37 +1,178 @@
 [versions]
-agp = "8.10.1"
-android-compileSdk = "36"
-android-minSdk = "24"
-android-targetSdk = "36"
-androidx-activity = "1.11.0"
-androidx-appcompat = "1.7.1"
-androidx-core = "1.17.0"
-androidx-espresso = "3.7.0"
-androidx-lifecycle = "2.9.4"
-androidx-testExt = "1.3.0"
-composeHotReload = "1.0.0-beta07"
-composeMultiplatform = "1.9.0"
-junit = "4.13.2"
-kotlin = "2.2.20"
-kotlinx-coroutines = "1.10.2"
+# ======================================= [versions.common] ========================================
+# [versions.common.source]
+version-common-kotlinLanguage = "2.2.20"
+version-common-kotlinCoroutines = "1.10.2"
+version-common-kotlinSerialization = "1.8.1"
+version-common-compose = "1.9.0"
+version-common-skiko = "0.8.19"
+version-common-lifecycle = "2.9.4"
+
+# [versions.common.test]
+# ...
+
+# ======================================= [versions.android] =======================================
+# [versions.android.source]
+version-android-agp = "8.10.1"
+version-android-activityCompose = "1.11.0"
+version-android-coreKtx = "1.17.0"
+
+# [versions.android.test]
+version-android-composeTest = "1.9.1"
+
+# ======================================= [versions.ios] ===========================================
+# [versions.ios.source]
+# ...
+
+# [versions.ios.test]
+# ...
+
+# ======================================= [versions.web] ===========================================
+# [versions.web.source]
+# ...
+
+# [versions.web.test]
+# ...
+
+# ======================================= [versions.jvm] ===========================================
+# [versions.jvm.source]
+# ...
+
+# [versions.jvm.test]
+# ...
+
+# ======================================= [versions.linux] =========================================
+# [versions.linux.source]
+# ...
+
+# [versions.linux.test]
+# ...
+
+# ======================================= [versions.mingw] =========================================
+# [versions.mingw.source]
+# ...
+
+# [versions.mingw.test]
+# ...
+
+# ======================================= [versions.macos] =========================================
+# [versions.macos.source]
+# ...
+
+# [versions.macos.test]
+# ...
+
+# ======================================= [versions.util] ==========================================
+version-util-detekt = "1.23.7"
 
 [libraries]
-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
-junit = { module = "junit:junit", version.ref = "junit" }
-androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
-androidx-testExt-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-testExt" }
-androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-espresso" }
-androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
-androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
-androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
-androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
-kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+# ======================================= [libraries.common] =======================================
+# [libraries.common.source]
+library-common-kotlinCoroutinesCore = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "version-common-kotlinCoroutines" }
+library-common-kotlinSerializationCore = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "version-common-kotlinSerialization" }
+library-common-kotlinSerializationJson = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "version-common-kotlinSerialization" }
+library-common-lifecycleRuntimeCompose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "version-common-lifecycle" }
+library-common-lifecycleViewmodelCompose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "version-common-lifecycle" }
+library-common-lifecycleRuntime = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime", version.ref = "version-common-lifecycle" }
+
+# [libraries.common.test]
+library-common-kotlinTest = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "version-common-kotlinLanguage" }
+library-common-kotlinCoroutinesTest = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "version-common-kotlinCoroutines" }
+
+# ======================================= [libraries.android] ======================================
+# [libraries.android.source]
+library-android-coreKtx = { group = "androidx.core", name = "core-ktx", version.ref = "version-android-coreKtx" }
+library-android-kotlinCoroutinesAndroid = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "version-common-kotlinCoroutines" }
+library-android-activityCompose = { group = "androidx.activity", name = "activity-compose", version.ref = "version-android-activityCompose" }
+library-android-datastorePreferencesCore = { group = "androidx.datastore", name = "datastore-preferences-core", version = "1.1.7" }
+
+# [libraries.android.test]
+library-android-uiTestJunit4 = { group = "androidx.compose.ui", name = "ui-test-junit4", version.ref = "version-android-composeTest" }
+library-android-uiTestManifest = { group = "androidx.compose.ui", name = "ui-test-manifest", version.ref = "version-android-composeTest" }
+
+# ======================================= [libraries.ios] ==========================================
+# [libraries.ios.source]
+# ...
+
+# [libraries.ios.test]
+# ...
+
+# ======================================= [libraries.web] ==========================================
+# [libraries.web.source]
+library-web-kotlinxBrowserWasmJs = { group = "org.jetbrains.kotlinx", name = "kotlinx-browser-wasm-js", version = "0.3.1" }
+
+# [libraries.web.test]
+# ...
+
+# ======================================= [libraries.jvm] ==========================================
+# [libraries.jvm.source]
+library-jvm-kotlinCoroutinesSwing = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "version-common-kotlinCoroutines" }
+library-jvm-datastorePreferencesCore = { group = "androidx.datastore", name = "datastore-preferences-core", version = "1.1.7" }
+
+# [libraries.jvm.test]
+# ...
+
+# ======================================= [libraries.linux] ========================================
+# [libraries.linux.source]
+# ...
+
+# [libraries.linux.test]
+# ...
+
+# ======================================= [libraries.mingw] ========================================
+# [libraries.mingw.source]
+# ...
+
+# [libraries.mingw.test]
+# ...
+
+# ======================================= [libraries.macos] ========================================
+# [libraries.macos.source]
+# ...
+
+# [libraries.masos.test]
+# ...
+
+# ======================================= [gradleplugin] ===========================================
+gradleplugin-android = { module = "com.android.tools.build:gradle", version.ref = "version-android-agp" }
+gradleplugin-kotlinMultiplatform = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "version-common-kotlinLanguage" }
+gradleplugin-composeMultiplatform = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "version-common-compose" }
+gradleplugin-composeCompiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "version-common-kotlinLanguage" }
+gradleplugin-kotlinSerialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "version-common-kotlinLanguage" }
+gradleplugin-kotlinJvm = { module = "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin", version.ref = "version-common-kotlinLanguage" }
+gradleplugin-detekt = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "version-util-detekt" }
+
+[bundles]
+# ...
 
 [plugins]
-androidApplication = { id = "com.android.application", version.ref = "agp" }
-androidLibrary = { id = "com.android.library", version.ref = "agp" }
-composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "composeHotReload" }
-composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
-composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+# ======================================= [plugins.common] =========================================
+plugin-kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "version-common-kotlinLanguage" }
+plugin-composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "version-common-compose" }
+plugin-composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "version-common-kotlinLanguage" }
+plugin-kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "version-common-kotlinLanguage" }
+
+# ======================================= [plugins.android] ========================================
+plugin-androidApplication = { id = "com.android.application", version.ref = "version-android-agp" }
+plugin-androidLibrary = { id = "com.android.library", version.ref = "version-android-agp" }
+
+# ======================================= [plugins.ios] ============================================
+# ...
+
+# ======================================= [plugins.web] ============================================
+# ...
+
+# ======================================= [plugins.jvm] ============================================
+plugin-kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "version-common-kotlinLanguage" }
+
+# ======================================= [plugins.linux] ==========================================
+# ...
+
+# ======================================= [plugins.mingw] ==========================================
+# ...
+
+# ======================================= [plugins.macos] ==========================================
+# ...
+
+# ======================================= [plugins.util] ===========================================
+plugin-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "version-util-detekt" }

@@ -3,11 +3,10 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidApplication)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.composeHotReload)
+    alias(libs.plugins.plugin.kotlinMultiplatform)
+    alias(libs.plugins.plugin.androidApplication)
+    alias(libs.plugins.plugin.composeMultiplatform)
+    alias(libs.plugins.plugin.composeCompiler)
 }
 
 kotlin {
@@ -43,7 +42,7 @@ kotlin {
     sourceSets {
         androidMain.dependencies {
             implementation(compose.preview)
-            implementation(libs.androidx.activity.compose)
+            implementation(libs.library.android.activityCompose)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -52,27 +51,28 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
-            implementation(libs.androidx.lifecycle.viewmodelCompose)
-            implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.library.common.lifecycleViewmodelCompose)
+            implementation(libs.library.common.lifecycleRuntime)
+            implementation(libs.library.common.lifecycleRuntimeCompose)
         }
         commonTest.dependencies {
-            implementation(libs.kotlin.test)
+            implementation(libs.library.common.kotlinTest)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
-            implementation(libs.kotlinx.coroutinesSwing)
+            implementation(libs.library.jvm.kotlinCoroutinesSwing)
         }
     }
 }
 
 android {
     namespace = "org.alexcawl.serpent"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "org.alexcawl.serpent"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        minSdk = 24
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
     }

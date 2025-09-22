@@ -1,7 +1,11 @@
+@file:Suppress("UnstableApiUsage")
+
 rootProject.name = "serpent"
+
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
+    includeBuild("gradle/convention")
     repositories {
         google {
             mavenContent {
