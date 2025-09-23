@@ -17,17 +17,17 @@ import org.gradle.kotlin.dsl.apply
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import kotlin.reflect.KClass
 
-internal data class ModuleExtension(
+internal data class CommonModuleExtension(
     val moduleType: ModuleType,
     val composeMode: ComposeMode,
     val kmpTargets: List<KmpTarget>,
 )
 
-internal class ModulePlugin : ExtensionPlugin<ModuleExtension>() {
-    override val extensionType: KClass<ModuleExtension>
-        get() = ModuleExtension::class
+internal class CommonModulePlugin : ExtensionPlugin<CommonModuleExtension>() {
+    override val extensionType: KClass<CommonModuleExtension>
+        get() = CommonModuleExtension::class
 
-    override fun Project.execute(extension: ModuleExtension) {
+    override fun Project.execute(extension: CommonModuleExtension) {
         // Common
         plugins.apply(KOTLIN_MULTIPLATFORM_PLUGIN_ID)
         kotlinMultiplatformConfiguration(KotlinMultiplatformExtension::explicitApi)

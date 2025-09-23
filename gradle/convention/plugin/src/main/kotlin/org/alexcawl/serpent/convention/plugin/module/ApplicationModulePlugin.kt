@@ -9,8 +9,8 @@ import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 public class ApplicationModulePlugin : BasePlugin() {
     override fun Project.execute() {
-        applyPlugin<ModuleExtension, ModulePlugin> {
-            ModuleExtension(
+        applyPlugin<CommonModuleExtension, CommonModulePlugin> {
+            CommonModuleExtension(
                 moduleType = ModuleType.APPLICATION,
                 composeMode = ComposeMode.ENABLED,
                 kmpTargets = enabledKmpTargets,

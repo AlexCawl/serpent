@@ -6,8 +6,8 @@ import org.gradle.api.Project
 
 public class ComposeLibraryModulePlugin : BasePlugin() {
     override fun Project.execute() {
-        applyPlugin<ModuleExtension, ModulePlugin> {
-            ModuleExtension(
+        applyPlugin<CommonModuleExtension, CommonModulePlugin> {
+            CommonModuleExtension(
                 moduleType = ModuleType.LIBRARY,
                 composeMode = ComposeMode.ENABLED,
                 kmpTargets = enabledKmpTargets,
