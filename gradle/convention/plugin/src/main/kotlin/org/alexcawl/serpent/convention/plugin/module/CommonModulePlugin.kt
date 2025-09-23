@@ -3,7 +3,6 @@ package org.alexcawl.serpent.convention.plugin.module
 import org.alexcawl.serpent.convention.common.configuration.kotlinMultiplatformConfiguration
 import org.alexcawl.serpent.convention.plugin.ExtensionPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.AndroidConfigurationPlugin
-import org.alexcawl.serpent.convention.plugin.configuration.DetektConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.IosConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.JsConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.JvmConfigurationPlugin
@@ -62,7 +61,12 @@ internal class CommonModulePlugin : ExtensionPlugin<CommonModuleExtension>() {
 
         // Detekt
         plugins.apply(DETEKT_PLUGIN_ID)
-        plugins.apply(type = DetektConfigurationPlugin::class)
+        applyPlugin<DetektModuleExtension, DetektModulePlugin> {
+            DetektModuleExtension(
+                configFilePath = "${rootDir}/detekt.yml",
+                kmpTargets = extension.kmpTargets
+            )
+        }
     }
 
     private companion object Plugins {

@@ -34,15 +34,15 @@ gradlePlugin {
     plugins {
         register("convention.kotlin.library") {
             id = "convention.kotlin.library"
-            implementationClass = "org.alexcawl.serpent.convention.plugin.module.KotlinLibraryModulePlugin"
+            implementationClass = "org.alexcawl.serpent.convention.plugin.module.external.KotlinLibraryPlugin"
         }
         register("convention.compose.library") {
             id = "convention.compose.library"
-            implementationClass = "org.alexcawl.serpent.convention.plugin.module.ComposeLibraryModulePlugin"
+            implementationClass = "org.alexcawl.serpent.convention.plugin.module.external.ComposeLibraryPlugin"
         }
         register("convention.application") {
             id = "convention.application"
-            implementationClass = "org.alexcawl.serpent.convention.plugin.module.ApplicationModulePlugin"
+            implementationClass = "org.alexcawl.serpent.convention.plugin.module.external.ApplicationPlugin"
         }
     }
 }
