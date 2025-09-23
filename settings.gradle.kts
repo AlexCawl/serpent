@@ -37,4 +37,5 @@ plugins {
 }
 
 include(":composeApp")
-include(":shared")
+include(":shared:kmp")
+include(":shared:cmp")
