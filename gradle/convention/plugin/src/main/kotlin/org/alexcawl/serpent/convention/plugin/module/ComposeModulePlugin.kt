@@ -17,15 +17,13 @@ import org.jetbrains.compose.ExperimentalComposeLibrary
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import kotlin.reflect.KClass
 
-internal interface ComposeConfigurationExtension {
-    var moduleType: ModuleType
-}
+internal data class ComposeModuleExtension(val moduleType: ModuleType)
 
-internal class ComposeConfigurationPlugin : ExtensionPlugin<ComposeConfigurationExtension>() {
-    override val extensionType: KClass<ComposeConfigurationExtension>
-        get() = ComposeConfigurationExtension::class
+internal class ComposeModulePlugin : ExtensionPlugin<ComposeModuleExtension>() {
+    override val extensionType: KClass<ComposeModuleExtension>
+        get() = ComposeModuleExtension::class
 
-    override fun Project.execute(extension: ComposeConfigurationExtension) {
+    override fun Project.execute(extension: ComposeModuleExtension) {
         val moduleType: ModuleType = extension.moduleType
         val composePluginDependencies: ComposePlugin.Dependencies? = compose
         if (composePluginDependencies == null) {

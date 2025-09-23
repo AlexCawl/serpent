@@ -11,17 +11,23 @@ import org.alexcawl.serpent.convention.plugin.configuration.LinuxConfigurationPl
 import org.alexcawl.serpent.convention.plugin.configuration.MacosConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.MingwConfigurationPlugin
 import org.alexcawl.serpent.convention.plugin.configuration.WasmJsConfigurationPlugin
-import org.alexcawl.serpent.convention.plugin.extensionPlugin
+import org.alexcawl.serpent.convention.plugin.applyPlugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import kotlin.reflect.KClass
 
-internal class BaseModulePlugin : ExtensionPlugin<BaseModuleExtension>() {
-    override val extensionType: KClass<BaseModuleExtension>
-        get() = BaseModuleExtension::class
+internal data class ModuleExtension(
+    val moduleType: ModuleType,
+    val composeMode: ComposeMode,
+    val kmpTargets: List<KmpTarget>,
+)
 
-    override fun Project.execute(extension: BaseModuleExtension) {
+internal class ModulePlugin : ExtensionPlugin<ModuleExtension>() {
+    override val extensionType: KClass<ModuleExtension>
+        get() = ModuleExtension::class
+
+    override fun Project.execute(extension: ModuleExtension) {
         // Common
         plugins.apply(KOTLIN_MULTIPLATFORM_PLUGIN_ID)
         kotlinMultiplatformConfiguration(KotlinMultiplatformExtension::explicitApi)
@@ -34,8 +40,8 @@ internal class BaseModulePlugin : ExtensionPlugin<BaseModuleExtension>() {
             ComposeMode.ENABLED -> {
                 plugins.apply(COMPOSE_MULTIPLATFORM_PLUGIN_ID)
                 plugins.apply(COMPOSE_COMPILER_PLUGIN_ID)
-                extensionPlugin<ComposeConfigurationExtension, ComposeConfigurationPlugin>(extensionName = "composeConfiguration") {
-                    moduleType = extension.moduleType
+                applyPlugin<ComposeModuleExtension, ComposeModulePlugin> {
+                    ComposeModuleExtension(moduleType = extension.moduleType)
                 }
             }
         }
