@@ -3,7 +3,6 @@ package org.alexcawl.gradle.convention.plugin
 import org.alexcawl.gradle.convention.common.configuration.desktopConfiguration
 import org.alexcawl.gradle.convention.common.plugin.DslPlugin
 import org.alexcawl.gradle.convention.common.plugin.applyPlugin
-import org.alexcawl.gradle.convention.common.projectVersionNameValue
 import org.alexcawl.gradle.convention.plugin.configuration.CommonModuleExtension
 import org.alexcawl.gradle.convention.plugin.configuration.CommonModulePlugin
 import org.alexcawl.gradle.convention.plugin.entity.ComposeMode
@@ -25,7 +24,6 @@ public class ApplicationPlugin : DslPlugin() {
             application {
                 nativeDistributions {
                     targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-                    packageVersion = projectVersionNameValue
                 }
             }
         }

@@ -14,8 +14,6 @@ import org.alexcawl.gradle.convention.common.javaCompileTargetVersionValue
 import org.alexcawl.gradle.convention.common.minSdkValue
 import org.alexcawl.gradle.convention.common.ndkVersionValue
 import org.alexcawl.gradle.convention.common.plugin.DslPlugin
-import org.alexcawl.gradle.convention.common.projectVersionCodeValue
-import org.alexcawl.gradle.convention.common.projectVersionNameValue
 import org.alexcawl.gradle.convention.common.targetSdkValue
 import org.alexcawl.gradle.convention.common.toJavaVersion
 import org.alexcawl.gradle.convention.common.toJvmTarget
@@ -78,15 +76,23 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
         }
 
         androidLibraryConfiguration {
-            // Configure android library
+            buildTypes {
+                debug {
+                    isMinifyEnabled = false
+                }
+
+                release {
+                    isMinifyEnabled = true
+                    multiDexEnabled = true
+                    proguardFiles(
+                        getDefaultProguardFile(name = "proguard-android-optimize.txt"),
+                        "proguard-rules.pro"
+                    )
+                }
+            }
         }
 
         androidApplicationConfiguration {
-            defaultConfig {
-                versionCode = projectVersionCodeValue
-                versionName = projectVersionNameValue
-            }
-
             buildTypes {
                 debug {
                     isMinifyEnabled = false

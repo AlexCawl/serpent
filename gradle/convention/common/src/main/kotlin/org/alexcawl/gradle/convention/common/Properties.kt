@@ -8,12 +8,6 @@ import org.gradle.kotlin.dsl.the
 public val Project.libs: LibrariesForLibs
     get() = the<LibrariesForLibs>()
 
-public val Project.projectVersionCodeValue: Int
-    get() = (majorValue * 100) + (minorValue * 10) + patchValue
-
-public val Project.projectVersionNameValue: String
-    get() = "${majorValue}.${minorValue}.${patchValue}"
-
 // Android properties
 public val Project.compileSdkValue: Int
     get() = properties["compileSdk"]?.toString()?.toInt()
