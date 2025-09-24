@@ -139,7 +139,6 @@ gradleplugin-kotlinMultiplatform = { module = "org.jetbrains.kotlin:kotlin-gradl
 gradleplugin-composeMultiplatform = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "common-compose" }
 gradleplugin-composeCompiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "common-kotlinLanguage" }
 gradleplugin-kotlinSerialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "common-kotlinLanguage" }
-gradleplugin-kotlinJvm = { module = "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin", version.ref = "common-kotlinLanguage" }
 gradleplugin-detekt = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "util-detekt" }
 
 [bundles]
@@ -163,7 +162,7 @@ androidLibrary = { id = "com.android.library", version.ref = "android-agp" }
 # ...
 
 # ======================================= [plugins.jvm] ============================================
-kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "common-kotlinLanguage" }
+# ...
 
 # ======================================= [plugins.linux] ==========================================
 # ...

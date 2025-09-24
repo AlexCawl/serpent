@@ -5,6 +5,7 @@ import org.alexcawl.gradle.convention.common.convention.applyConvention
 import org.alexcawl.gradle.convention.plugin.configuration.DetektConvention.Companion.detektConvention
 import org.alexcawl.gradle.convention.plugin.configuration.KotlinCoroutinesConvention
 import org.alexcawl.gradle.convention.plugin.configuration.KotlinMultiplatformConvention
+import org.alexcawl.gradle.convention.plugin.configuration.KotlinSerializationConvention
 import org.gradle.api.Project
 
 internal class KotlinModuleConvention(
@@ -25,6 +26,8 @@ internal class KotlinModuleConvention(
             ),
         )
         applyConvention(convention = KotlinCoroutinesConvention())
+        plugins.apply(KOTLIN_SERIALIZATION_PLUGIN_ID)
+        applyConvention(convention = KotlinSerializationConvention())
         plugins.apply(DETEKT_PLUGIN_ID)
         applyConvention(convention = detektConvention())
     }
@@ -34,5 +37,6 @@ internal class KotlinModuleConvention(
         private const val ANDROID_APPLICATION_PLUGIN_ID: String = "com.android.application"
         private const val ANDROID_LIBRARY_PLUGIN_ID: String = "com.android.library"
         private const val DETEKT_PLUGIN_ID = "io.gitlab.arturbosch.detekt"
+        private const val KOTLIN_SERIALIZATION_PLUGIN_ID = "org.jetbrains.kotlin.plugin.serialization"
     }
 }

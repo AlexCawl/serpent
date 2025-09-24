@@ -16,9 +16,6 @@ dependencies {
     // Android plugins
     implementation(libs.gradleplugin.android)
 
-    // Jvm plugins
-    implementation(libs.gradleplugin.kotlinJvm)
-
     // Utility plugins
     implementation(libs.gradleplugin.detekt)
 

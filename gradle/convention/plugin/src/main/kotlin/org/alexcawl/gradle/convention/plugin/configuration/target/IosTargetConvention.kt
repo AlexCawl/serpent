@@ -32,7 +32,7 @@ internal class IosTargetConvention private constructor(
     internal companion object {
         internal fun Project.iosTargetConvention(
             moduleType: ModuleType,
-            baseNameConvention: String = project.name,
+            baseNameConvention: String = project.name.replaceFirstChar(Char::uppercaseChar),
         ): IosTargetConvention = IosTargetConvention(
             moduleType = moduleType,
             baseNameConvention = baseNameConvention,
