@@ -8,9 +8,10 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
+@Throws(IllegalStateException::class)
 public inline fun Project.jvmConfiguration(block: KotlinJvmExtension.() -> Unit) {
     when (val extension: KotlinJvmExtension? = jvmExtension) {
-        null -> logger.warn("Jvm plugin is not applied for ${project.name}")
+        null -> error("Jvm plugin is not applied for ${project.name}")
         else -> extension.block()
     }
 }

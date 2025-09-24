@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalStdlibApi::class)
 
-package org.alexcawl.gradle.convention.plugin.entity
+package org.alexcawl.gradle.convention.plugin
 
-internal enum class KmpTarget(public val code: String) {
+internal enum class KmpTarget(val code: String) {
     ANDROID(code = "android"),
     IOS(code = "ios"),
     JS(code = "js"),

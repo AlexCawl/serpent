@@ -1,7 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
-package org.alexcawl.gradle.convention.plugin.configuration
+package org.alexcawl.gradle.convention.plugin.configuration.target
 
 import com.android.build.api.dsl.ManagedVirtualDevice
 import org.alexcawl.gradle.convention.common.buildToolsVersionValue
@@ -13,20 +13,43 @@ import org.alexcawl.gradle.convention.common.configuration.kotlinMultiplatformCo
 import org.alexcawl.gradle.convention.common.javaCompileTargetVersionValue
 import org.alexcawl.gradle.convention.common.minSdkValue
 import org.alexcawl.gradle.convention.common.ndkVersionValue
-import org.alexcawl.gradle.convention.common.plugin.DslPlugin
 import org.alexcawl.gradle.convention.common.targetSdkValue
 import org.alexcawl.gradle.convention.common.toJavaVersion
 import org.alexcawl.gradle.convention.common.toJvmTarget
+import org.alexcawl.gradle.convention.plugin.ModuleType
+import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.maybeCreate
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSetTree
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.File
 
-internal class AndroidTargetConfigurationPlugin : DslPlugin() {
-    override fun Project.execute() {
+internal class AndroidTargetConvention private constructor(
+    override val moduleType: ModuleType,
+    private val compileSdkConvention: Int,
+    private val ndkVersionConvention: String,
+    private val minSdkConvention: Int,
+    private val buildToolsVersionConvention: String,
+    private val targetSdkConvention: Int,
+    private val lintConfigConvention: File,
+    private val sourceCompatibilityConvention: JavaVersion,
+    private val targetCompatibilityConvention: JavaVersion,
+    private val javaCompileTargetConvention: JvmTarget,
+) : TargetConvention {
+
+    override fun Project.install() {
+        commonConvention()
+        when (moduleType) {
+            ModuleType.LIBRARY -> libraryConvention()
+            ModuleType.APPLICATION -> applicationConvention()
+        }
+        kotlinMultiplatformConvention()
+    }
+
+    private fun Project.commonConvention() {
         androidConfiguration {
-            compileSdk = compileSdkValue
-            ndkVersion = ndkVersionValue
+            compileSdk = compileSdkConvention
+            ndkVersion = ndkVersionConvention
 
             buildFeatures {
                 viewBinding = false
@@ -34,14 +57,14 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
             }
 
             defaultConfig {
-                minSdk = minSdkValue
-                buildToolsVersion = buildToolsVersionValue
+                minSdk = minSdkConvention
+                buildToolsVersion = buildToolsVersionConvention
                 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             }
 
             lint {
-                targetSdk = targetSdkValue
-                lintConfig = rootProject.file("lint.xml")
+                targetSdk = targetSdkConvention
+                lintConfig = lintConfigConvention
                 checkAllWarnings = true
                 warningsAsErrors = true
             }
@@ -53,8 +76,8 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
             }
 
             compileOptions {
-                sourceCompatibility = javaCompileTargetVersionValue.toJavaVersion()
-                targetCompatibility = javaCompileTargetVersionValue.toJavaVersion()
+                sourceCompatibility = sourceCompatibilityConvention
+                targetCompatibility = targetCompatibilityConvention
             }
 
             //https://developer.android.com/studio/test/gradle-managed-devices
@@ -68,7 +91,9 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
                     }
             }
         }
+    }
 
+    private fun Project.libraryConvention() {
         androidLibraryConfiguration {
             buildTypes {
                 debug {
@@ -85,7 +110,9 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
                 }
             }
         }
+    }
 
+    private fun Project.applicationConvention() {
         androidApplicationConfiguration {
             buildTypes {
                 debug {
@@ -105,14 +132,41 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
                 }
             }
         }
+    }
 
+    private fun Project.kotlinMultiplatformConvention() {
         kotlinMultiplatformConfiguration {
             androidTarget {
                 compilerOptions {
-                    jvmTarget.set(javaCompileTargetVersionValue.toJvmTarget())
+                    jvmTarget.set(javaCompileTargetConvention)
                 }
-                instrumentedTestVariant.sourceSetTree.set(KotlinSourceSetTree.test)
             }
         }
+    }
+
+    internal companion object {
+        internal fun Project.androidTargetConvention(
+            moduleType: ModuleType,
+            compileSdk: Int = compileSdkValue,
+            ndkVersion: String = ndkVersionValue,
+            minSdk: Int = minSdkValue,
+            buildToolsVersion: String = buildToolsVersionValue,
+            targetSdk: Int = targetSdkValue,
+            lintConfig: File = rootProject.file("lint.xml"),
+            sourceCompatibility: JavaVersion = javaCompileTargetVersionValue.toJavaVersion(),
+            targetCompatibility: JavaVersion = javaCompileTargetVersionValue.toJavaVersion(),
+            javaCompileTargetVersion: JvmTarget = javaCompileTargetVersionValue.toJvmTarget(),
+        ): AndroidTargetConvention = AndroidTargetConvention(
+            moduleType = moduleType,
+            compileSdkConvention = compileSdk,
+            ndkVersionConvention = ndkVersion,
+            minSdkConvention = minSdk,
+            buildToolsVersionConvention = buildToolsVersion,
+            targetSdkConvention = targetSdk,
+            lintConfigConvention = lintConfig,
+            sourceCompatibilityConvention = sourceCompatibility,
+            targetCompatibilityConvention = targetCompatibility,
+            javaCompileTargetConvention = javaCompileTargetVersion,
+        )
     }
 }

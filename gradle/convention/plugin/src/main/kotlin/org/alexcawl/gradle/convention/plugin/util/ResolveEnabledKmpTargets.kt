@@ -1,15 +1,15 @@
 package org.alexcawl.gradle.convention.plugin.util
 
 import org.alexcawl.gradle.convention.common.localProperties
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.ANDROID
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.IOS
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.JS
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.JVM
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.LINUX
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.MACOS
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.WASM_JS
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget.WINDOWS
+import org.alexcawl.gradle.convention.plugin.KmpTarget
+import org.alexcawl.gradle.convention.plugin.KmpTarget.ANDROID
+import org.alexcawl.gradle.convention.plugin.KmpTarget.IOS
+import org.alexcawl.gradle.convention.plugin.KmpTarget.JS
+import org.alexcawl.gradle.convention.plugin.KmpTarget.JVM
+import org.alexcawl.gradle.convention.plugin.KmpTarget.LINUX
+import org.alexcawl.gradle.convention.plugin.KmpTarget.MACOS
+import org.alexcawl.gradle.convention.plugin.KmpTarget.WASM_JS
+import org.alexcawl.gradle.convention.plugin.KmpTarget.WINDOWS
 import org.gradle.api.Project
 
 internal fun Project.resolveEnabledKmpTargets(): List<KmpTarget> {

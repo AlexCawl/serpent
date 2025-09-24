@@ -2,27 +2,24 @@ package org.alexcawl.gradle.convention.plugin.configuration
 
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import org.alexcawl.gradle.convention.common.convention.Convention
 import org.alexcawl.gradle.convention.common.libs
-import org.alexcawl.gradle.convention.common.plugin.ExtensionPlugin
-import org.alexcawl.gradle.convention.plugin.entity.KmpTarget
+import org.alexcawl.gradle.convention.plugin.KmpTarget
+import org.alexcawl.gradle.convention.plugin.util.resolveEnabledKmpTargets
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.withType
-import kotlin.reflect.KClass
 
-internal data class DetektConfigurationExtension(
-    val configFilePath: String,
-    val kmpTargets: List<KmpTarget>,
-)
-
-internal class DetektConfigurationPlugin : ExtensionPlugin<DetektConfigurationExtension>() {
-    override val extensionType: KClass<DetektConfigurationExtension> by extension()
-
-    override fun Project.execute(extension: DetektConfigurationExtension) {
+internal class DetektConvention private constructor(
+    private val configFilePath: String,
+    private val kmpTargets: List<KmpTarget>,
+): Convention {
+    override fun Project.install() {
+        plugins.apply(DETEKT_PLUGIN_ID)
         detekt {
-            config.setFrom(files(extension.configFilePath))
+            config.setFrom(files(configFilePath))
             libs.versions.version.util.detekt.get()
-            source.setFrom(files(extension.kmpTargets.toDetektSources()))
+            source.setFrom(files(kmpTargets.toDetektSources()))
             parallel = true
             autoCorrect = true
         }
@@ -41,11 +38,10 @@ internal class DetektConfigurationPlugin : ExtensionPlugin<DetektConfigurationEx
 
     private fun Project.detekt(block: DetektExtension.() -> Unit) {
         val extension: DetektExtension? = detektExtension
-        if (extension == null) {
-            logger.warn("Detekt plugin is not applied for ${project.name}")
-            return
+        when (extension) {
+            null -> error("Detekt plugin is not applied for ${project.name}")
+            else -> extension.block()
         }
-        extension.block()
     }
 
     private fun List<KmpTarget>.toDetektSources(): List<String> {
@@ -72,4 +68,16 @@ internal class DetektConfigurationPlugin : ExtensionPlugin<DetektConfigurationEx
 
     private val Project.detektExtension: DetektExtension?
         get() = extensions.findByType<DetektExtension>(DetektExtension::class)
+
+    internal companion object {
+        private const val DETEKT_PLUGIN_ID = "io.gitlab.arturbosch.detekt"
+
+        internal fun Project.detektConvention(
+            configFilePath: String = "${rootDir}/detekt.yml",
+            kmpTargets: List<KmpTarget> = resolveEnabledKmpTargets(),
+        ): DetektConvention = DetektConvention(
+            configFilePath = configFilePath,
+            kmpTargets = kmpTargets,
+        )
+    }
 }
