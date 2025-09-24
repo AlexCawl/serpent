@@ -52,12 +52,6 @@ internal class AndroidTargetConfigurationPlugin : DslPlugin() {
                 }
             }
 
-            sourceSets {
-                named("main").configure {
-                    java.srcDir("src/main/kotlin")
-                }
-            }
-
             compileOptions {
                 sourceCompatibility = javaCompileTargetVersionValue.toJavaVersion()
                 targetCompatibility = javaCompileTargetVersionValue.toJavaVersion()

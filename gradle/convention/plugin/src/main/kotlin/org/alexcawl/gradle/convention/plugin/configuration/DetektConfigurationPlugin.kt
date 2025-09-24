@@ -10,15 +10,15 @@ import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.withType
 import kotlin.reflect.KClass
 
-internal data class DefaultConfigurationExtension(
+internal data class DetektConfigurationExtension(
     val configFilePath: String,
     val kmpTargets: List<KmpTarget>,
 )
 
-internal class DefaultConfigurationPlugin : ExtensionPlugin<DefaultConfigurationExtension>() {
-    override val extensionType: KClass<DefaultConfigurationExtension> by extension()
+internal class DetektConfigurationPlugin : ExtensionPlugin<DetektConfigurationExtension>() {
+    override val extensionType: KClass<DetektConfigurationExtension> by extension()
 
-    override fun Project.execute(extension: DefaultConfigurationExtension) {
+    override fun Project.execute(extension: DetektConfigurationExtension) {
         detekt {
             config.setFrom(files(extension.configFilePath))
             libs.versions.version.util.detekt.get()

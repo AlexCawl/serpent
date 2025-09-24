@@ -9,19 +9,18 @@ import org.alexcawl.gradle.convention.plugin.entity.ModuleType
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import kotlin.collections.forEach
 import kotlin.reflect.KClass
 
-internal data class CommonModuleExtension(
+internal data class DefaultConfigurationExtension(
     val moduleType: ModuleType,
     val composeMode: ComposeMode,
     val kmpTargets: List<KmpTarget>,
 )
 
-internal class CommonModulePlugin : ExtensionPlugin<CommonModuleExtension>() {
-    override val extensionType: KClass<CommonModuleExtension> by extension()
+internal class DefaultConfigurationPlugin : ExtensionPlugin<DefaultConfigurationExtension>() {
+    override val extensionType: KClass<DefaultConfigurationExtension> by extension()
 
-    override fun Project.execute(extension: CommonModuleExtension) {
+    override fun Project.execute(extension: DefaultConfigurationExtension) {
         // Common
         plugins.apply(KOTLIN_MULTIPLATFORM_PLUGIN_ID)
         kotlinMultiplatformConfiguration(KotlinMultiplatformExtension::explicitApi)
@@ -44,7 +43,11 @@ internal class CommonModulePlugin : ExtensionPlugin<CommonModuleExtension>() {
         extension.kmpTargets.forEach { kmpTarget: KmpTarget ->
             when (kmpTarget) {
                 KmpTarget.ANDROID -> plugins.apply(type = AndroidTargetConfigurationPlugin::class)
-                KmpTarget.IOS -> plugins.apply(type = IosTargetConfigurationPlugin::class)
+                KmpTarget.IOS -> {
+                    applyPlugin<IosTargetConfigurationExtension, IosTargetConfigurationPlugin> {
+                        IosTargetConfigurationExtension(moduleType = extension.moduleType)
+                    }
+                }
                 KmpTarget.JS -> plugins.apply(type = JsTargetConfigurationPlugin::class)
                 KmpTarget.WASM_JS -> plugins.apply(type = WasmJsTargetConfigurationPlugin::class)
                 KmpTarget.JVM -> plugins.apply(type = JvmTargetConfigurationPlugin::class)
@@ -56,8 +59,8 @@ internal class CommonModulePlugin : ExtensionPlugin<CommonModuleExtension>() {
 
         // Detekt
         plugins.apply(DETEKT_PLUGIN_ID)
-        applyPlugin<DefaultConfigurationExtension, DefaultConfigurationPlugin> {
-            DefaultConfigurationExtension(
+        applyPlugin<DetektConfigurationExtension, DetektConfigurationPlugin> {
+            DetektConfigurationExtension(
                 configFilePath = "${rootDir}/detekt.yml",
                 kmpTargets = extension.kmpTargets,
             )
