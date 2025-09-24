@@ -19,7 +19,7 @@ internal class JvmTargetConvention(
     override fun Project.install() {
         kotlinCompilerConfiguration {
             jvmTarget.set(javaCompileTargetVersionValue.toJvmTarget())
-            languageVersion.set(libs.versions.version.common.kotlinLanguage.get().toKotlinVersion())
+            languageVersion.set(libs.versions.common.kotlinLanguage.get().toKotlinVersion())
         }
         javaCompilerConfiguration {
             sourceCompatibility = javaCompileTargetVersionValue

@@ -1,3 +1,5 @@
+import org.alexcawl.gradle.convention.common.jvmMainDependencies
+
 plugins {
     id("convention.application")
 }
@@ -5,13 +7,10 @@ plugins {
 kotlin {
     sourceSets {
         androidMain.dependencies {
-            implementation(libs.library.android.activityCompose)
+            implementation(libs.libraries.android.activityCompose)
         }
         commonMain.dependencies {
             implementation(projects.shared.cmp)
-        }
-        commonTest.dependencies {
-            implementation(libs.library.common.kotlinTest)
         }
     }
 }
@@ -35,4 +34,9 @@ compose.desktop {
             packageVersion = "1.0.0"
         }
     }
+}
+
+jvmMainDependencies {
+    implementation(libs.libraries.jvm.kotlinCoroutinesSwing)
+    implementation("androidx.collection:collection:1.3.0")
 }

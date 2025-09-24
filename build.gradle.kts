@@ -1,8 +1,8 @@
 plugins {
-    alias(libs.plugins.plugin.androidApplication) apply false
-    alias(libs.plugins.plugin.androidLibrary) apply false
-    alias(libs.plugins.plugin.composeMultiplatform) apply false
-    alias(libs.plugins.plugin.composeCompiler) apply false
-    alias(libs.plugins.plugin.kotlinMultiplatform) apply false
-    alias(libs.plugins.plugin.detekt) apply false
+    alias(libs.plugins.androidApplication) apply false
+    alias(libs.plugins.androidLibrary) apply false
+    alias(libs.plugins.composeMultiplatform) apply false
+    alias(libs.plugins.composeCompiler) apply false
+    alias(libs.plugins.kotlinMultiplatform) apply false
+    alias(libs.plugins.detekt) apply false
 }

@@ -17,7 +17,7 @@ internal class AndroidComposeConvention(
                 compose = true
             }
             composeOptions {
-                kotlinCompilerExtensionVersion = libs.versions.version.common.kotlinLanguage.get()
+                kotlinCompilerExtensionVersion = libs.versions.common.kotlinLanguage.get()
             }
         }
     }

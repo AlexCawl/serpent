@@ -3,6 +3,7 @@ package org.alexcawl.gradle.convention.plugin
 import org.alexcawl.gradle.convention.common.convention.Convention
 import org.alexcawl.gradle.convention.common.convention.applyConvention
 import org.alexcawl.gradle.convention.plugin.configuration.DetektConvention.Companion.detektConvention
+import org.alexcawl.gradle.convention.plugin.configuration.KotlinCoroutinesConvention
 import org.alexcawl.gradle.convention.plugin.configuration.KotlinMultiplatformConvention
 import org.gradle.api.Project
 
@@ -23,6 +24,7 @@ internal class KotlinModuleConvention(
                 kmpTargets = kmpTargets,
             ),
         )
+        applyConvention(convention = KotlinCoroutinesConvention())
         plugins.apply(DETEKT_PLUGIN_ID)
         applyConvention(convention = detektConvention())
     }

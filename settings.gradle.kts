@@ -7,6 +7,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 pluginManagement {
     includeBuild("gradle/convention")
     repositories {
+        gradlePluginPortal()
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -15,7 +16,7 @@ pluginManagement {
             }
         }
         mavenCentral()
-        gradlePluginPortal()
+        maven(url = "https://maven.pkg.jetbrains.space/public/p/compose/dev")
     }
 }
 
@@ -29,6 +30,8 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        maven(url = "https://maven.pkg.jetbrains.space/public/p/compose/dev")
+        maven(url = "https://androidx.dev/storage/compose-compiler/repository/")
     }
 }
 

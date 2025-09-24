@@ -18,7 +18,7 @@ internal class DetektConvention private constructor(
         plugins.apply(DETEKT_PLUGIN_ID)
         detekt {
             config.setFrom(files(configFilePath))
-            libs.versions.version.util.detekt.get()
+            libs.versions.util.detekt.get()
             source.setFrom(files(kmpTargets.toDetektSources()))
             parallel = true
             autoCorrect = true

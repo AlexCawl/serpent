@@ -41,7 +41,7 @@ public val Project.kotlinJvmToolchainVersionValue: String
 
 // Detekt properties
 public val Project.detektVersionValue: String
-    get() = libs.versions.version.util.detekt.orNull
+    get() = libs.versions.util.detekt.orNull
         ?: error("Field \"version-util-detekt\" not found in libs.versions.toml")
 
 

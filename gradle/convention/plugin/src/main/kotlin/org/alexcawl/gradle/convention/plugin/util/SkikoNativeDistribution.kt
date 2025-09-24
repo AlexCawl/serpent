@@ -23,7 +23,7 @@ internal val Project.skikoNativeDistribution: String
             targetArch.isArm64 -> "arm64"
             else -> error("Unsupported architecture: ${targetArch.displayName}")
         }
-        val version: String = libs.versions.version.common.skiko.get()
+        val version: String = libs.versions.common.skiko.get()
         val target = "${targetOsName}-${targetArchName}"
         return "org.jetbrains.skiko:skiko-awt-runtime-$target:$version"
     }

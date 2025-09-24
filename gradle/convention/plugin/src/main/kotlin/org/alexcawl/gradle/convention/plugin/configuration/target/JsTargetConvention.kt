@@ -13,31 +13,33 @@ internal class JsTargetConvention(
         kotlinMultiplatformConfiguration {
             js {
                 browser {
-                    commonWebpackConfig {
-                        outputFileName = OUTPUT_FILE_NAME
-                        devServer = (devServer ?: DevServer()).apply {
-                            port = DEV_SERVER_PORT
-                            static = (static ?: mutableListOf()).apply {
-                                // Serve sources to debug inside browser
-                                add(project.rootDir.path)
-                                add(project.projectDir.path)
+                    if (moduleType == ModuleType.APPLICATION) {
+                        commonWebpackConfig {
+                            outputFileName = OUTPUT_FILE_NAME
+                            devServer = (devServer ?: DevServer()).apply {
+                                port = DEV_SERVER_PORT
+                                static = (static ?: mutableListOf()).apply {
+                                    // Serve sources to debug inside browser
+                                    add(project.rootDir.path)
+                                    add(project.projectDir.path)
+                                }
                             }
                         }
-                    }
-                    testTask {
-                        useKarma {
-                            useChromeHeadless()
-                            useChromium()
+                        testTask {
+                            useKarma {
+                                useChromeHeadless()
+                                useChromium()
+                            }
                         }
+                        binaries.executable()
                     }
-                    binaries.executable()
                 }
             }
         }
     }
 
     private companion object {
-        private const val OUTPUT_FILE_NAME = "client.js"
+        private const val OUTPUT_FILE_NAME = "composeApp.js"
         private const val DEV_SERVER_PORT = 8083
     }
 }
