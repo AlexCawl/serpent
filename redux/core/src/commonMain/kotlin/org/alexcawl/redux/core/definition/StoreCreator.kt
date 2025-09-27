@@ -1,4 +1,4 @@
-package org.alexcawl.serpent.redux.core.definition
+package org.alexcawl.redux.core.definition
 
 public fun interface StoreCreator<State> {
     public fun create(

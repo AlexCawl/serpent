@@ -1,12 +1,12 @@
-package org.alexcawl.serpent.redux.core
+package org.alexcawl.redux.core
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
-import org.alexcawl.serpent.redux.core.definition.Middleware
-import org.alexcawl.serpent.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 

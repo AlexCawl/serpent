@@ -1,9 +1,9 @@
-package org.alexcawl.serpent.redux.core
+package org.alexcawl.redux.core
 
-import org.alexcawl.serpent.redux.core.definition.DispatchChain
-import org.alexcawl.serpent.redux.core.definition.Dispatcher
-import org.alexcawl.serpent.redux.core.definition.Middleware
-import org.alexcawl.serpent.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
 
 public fun interface MiddlewareForActionType<State, Action> {
     public suspend operator fun invoke(store: Store<State>, next: Dispatcher, action: Action): Any

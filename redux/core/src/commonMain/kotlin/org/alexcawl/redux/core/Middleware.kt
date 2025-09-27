@@ -1,12 +1,12 @@
-package org.alexcawl.serpent.redux.core
+package org.alexcawl.redux.core
 
-import org.alexcawl.serpent.redux.core.definition.DispatchChain
-import org.alexcawl.serpent.redux.core.definition.Dispatcher
-import org.alexcawl.serpent.redux.core.definition.Middleware
-import org.alexcawl.serpent.redux.core.definition.MiddlewareDispatch
-import org.alexcawl.serpent.redux.core.definition.Store
-import org.alexcawl.serpent.redux.core.definition.StoreCreator
-import org.alexcawl.serpent.redux.core.definition.StoreEnhancer
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.MiddlewareDispatch
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 
 public fun <State> Middleware(dispatch: MiddlewareDispatch<State>): Middleware<State> =
     Middleware { store: Store<State> ->

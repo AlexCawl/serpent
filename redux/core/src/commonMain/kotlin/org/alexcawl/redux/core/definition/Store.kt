@@ -1,4 +1,4 @@
-package org.alexcawl.serpent.redux.core.definition
+package org.alexcawl.redux.core.definition
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow

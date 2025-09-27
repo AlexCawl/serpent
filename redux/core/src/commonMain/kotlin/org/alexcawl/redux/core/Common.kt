@@ -1,13 +1,13 @@
-package org.alexcawl.serpent.redux.core
+package org.alexcawl.redux.core
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import org.alexcawl.serpent.redux.core.definition.DispatchChain
-import org.alexcawl.serpent.redux.core.definition.Dispatcher
-import org.alexcawl.serpent.redux.core.definition.Reducer
-import org.alexcawl.serpent.redux.core.definition.Store
-import org.alexcawl.serpent.redux.core.definition.StoreCreator
-import org.alexcawl.serpent.redux.core.definition.StoreEnhancer
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Reducer
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 
 /**
  * Combines two reducers with the + operator.

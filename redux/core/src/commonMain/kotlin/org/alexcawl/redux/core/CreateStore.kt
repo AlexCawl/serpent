@@ -1,15 +1,15 @@
-package org.alexcawl.serpent.redux.core
+package org.alexcawl.redux.core
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
-import org.alexcawl.serpent.redux.core.definition.Dispatcher
-import org.alexcawl.serpent.redux.core.definition.Reducer
-import org.alexcawl.serpent.redux.core.definition.Store
-import org.alexcawl.serpent.redux.core.definition.StoreCreator
-import org.alexcawl.serpent.redux.core.definition.StoreEnhancer
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Reducer
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import kotlin.coroutines.CoroutineContext
 
 public fun <State> createStore(
@@ -35,13 +35,14 @@ public fun <State> createStore(
     }
 
     if (enhancer != null) {
-        val originStoreCreator: StoreCreator<State> = StoreCreator { reducer: Reducer<State>, initialState: State, _: StoreEnhancer<State>? ->
-            createStore(
-                coroutineContext = coroutineContext,
-                reducer = reducer,
-                preloadedState = initialState,
-            )
-        }
+        val originStoreCreator: StoreCreator<State> =
+            StoreCreator { reducer: Reducer<State>, initialState: State, _: StoreEnhancer<State>? ->
+                createStore(
+                    coroutineContext = coroutineContext,
+                    reducer = reducer,
+                    preloadedState = initialState,
+                )
+            }
         val decoratedStoreCreator: StoreCreator<State> = enhancer.enhance(storeCreator = originStoreCreator)
         return decoratedStoreCreator.create(
             reducer = reducer,
