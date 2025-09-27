@@ -42,3 +42,5 @@ plugins {
 include(":composeApp")
 include(":shared:kmp")
 include(":shared:cmp")
+
+include(":redux:core")
