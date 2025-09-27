@@ -1,18 +1,9 @@
+import org.alexcawl.gradle.convention.common.androidMainDependencies
+import org.alexcawl.gradle.convention.common.commonMainDependencies
 import org.alexcawl.gradle.convention.common.jvmMainDependencies
 
 plugins {
     id("convention.application")
-}
-
-kotlin {
-    sourceSets {
-        androidMain.dependencies {
-            implementation(libs.libraries.android.activityCompose)
-        }
-        commonMain.dependencies {
-            implementation(projects.shared.cmp)
-        }
-    }
 }
 
 android {
@@ -34,6 +25,14 @@ compose.desktop {
             packageVersion = "1.0.0"
         }
     }
+}
+
+commonMainDependencies {
+    implementation(projects.shared.cmp)
+}
+
+androidMainDependencies {
+    implementation(libs.libraries.android.activityCompose)
 }
 
 jvmMainDependencies {
