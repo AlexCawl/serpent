@@ -36,6 +36,5 @@ androidMainDependencies {
 }
 
 jvmMainDependencies {
-    implementation(libs.libraries.jvm.kotlinCoroutinesSwing)
     implementation("androidx.collection:collection:1.3.0")
 }
