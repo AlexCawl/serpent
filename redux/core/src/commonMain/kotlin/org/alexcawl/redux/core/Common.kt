@@ -2,29 +2,17 @@ package org.alexcawl.redux.core
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import org.alexcawl.redux.core.definition.DispatchChain
-import org.alexcawl.redux.core.definition.Dispatcher
-import org.alexcawl.redux.core.definition.Reducer
-import org.alexcawl.redux.core.definition.Store
-import org.alexcawl.redux.core.definition.StoreCreator
-import org.alexcawl.redux.core.definition.StoreEnhancer
 
 /**
  * Combines two reducers with the + operator.
  */
-public operator fun <State> Reducer<State>.plus(other: Reducer<State>): Reducer<State> =
-    Reducer<State> { state: State, action: Any ->
-        other(state = this(state, action), action)
-    }
+public operator fun <State> Reducer<State>.plus(other: Reducer<State>): Reducer<State> = { s, a ->
+    other(this(s, a), a)
+}
 
 public fun <State> combineReducers(reducers: List<Reducer<State>>): Reducer<State> =
-    Reducer<State> { state: State, action: Any ->
-        reducers.fold(initial = state) { state: State, reducer: Reducer<State> ->
-            reducer(
-                state = state,
-                action = action,
-            )
-        }
+    { state, action ->
+        reducers.fold(state) { s, reducer -> reducer(s, action) }
     }
 
 public fun composeDispatchChain(middlewares: List<DispatchChain>): DispatchChain =
@@ -37,8 +25,7 @@ public fun <State> composeEnhancers(enhancers: List<StoreEnhancer<State>>): Stor
         enhancers.foldRight(storeCreator) { enhancer, creator -> enhancer.enhance(creator) }
     }
 
-public inline val <T> Store<T>.currentState: T
-    get() = state.value
+public inline val <T> Store<T>.currentState: T get() = state.value
 
 /**
  * Function that creates new [CoroutineScope], by binding parent job from [lifecycleScope]
@@ -54,3 +41,6 @@ public fun combineScopes(
     val job = Job(parent = lifecycleScope.coroutineContext[Job])
     return CoroutineScope(dispatchScope.coroutineContext + job)
 }
+
+@Suppress("ClassName")
+public object INIT_STORE

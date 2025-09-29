@@ -1,19 +1,14 @@
+@file:Suppress("FunctionName")
+
 package org.alexcawl.redux.core
 
-import org.alexcawl.redux.core.definition.DispatchChain
-import org.alexcawl.redux.core.definition.Dispatcher
-import org.alexcawl.redux.core.definition.Middleware
-import org.alexcawl.redux.core.definition.MiddlewareDispatch
-import org.alexcawl.redux.core.definition.Reducer
-import org.alexcawl.redux.core.definition.Store
-import org.alexcawl.redux.core.definition.StoreCreator
-import org.alexcawl.redux.core.definition.StoreEnhancer
+public typealias MiddlewareDispatch<State> = suspend (store: Store<State>, next: Dispatcher, action: Any) -> Any
 
 public fun <State> Middleware(dispatch: MiddlewareDispatch<State>): Middleware<State> =
-    Middleware { store: Store<State> ->
-        DispatchChain { next: Dispatcher ->
+    Middleware { store ->
+        DispatchChain { next ->
             Dispatcher { action: Any ->
-                dispatch(store = store, next = next, action = action)
+                dispatch(store, next, action)
             }
         }
     }
@@ -32,32 +27,29 @@ public fun <State> Middleware(dispatch: MiddlewareDispatch<State>): Middleware<S
  * @param {vararg Middleware} [middlewares] The middleware chain to be applied.
  * @returns {StoreEnhancer} A store enhancer applying the middleware.
  */
-public fun <State> MiddlewareApplier(
-    middlewares: List<Middleware<State>>,
-): StoreEnhancer<State> {
-    return StoreEnhancer { storeCreator: StoreCreator<State> ->
-        StoreCreator { reducer: Reducer<State>, initialState: State, enhancer: StoreEnhancer<State>? ->
-            val store = storeCreator.create(
-                reducer = reducer,
-                initialState = initialState,
-                enhancer = enhancer,
-            )
-            var dispatch = Dispatcher { action: Any ->
+public fun <State> MiddlewareApplier(middlewares: List<Middleware<State>>): StoreEnhancer<State> {
+    return StoreEnhancer { storeCreator ->
+        StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
+            val store = storeCreator(reducer, initialState, en)
+
+            var dispatch = Dispatcher {
                 error(
                     "Dispatching while constructing your middleware is not allowed. " +
                             "Other middleware would not be applied to this dispatch."
                 )
             }
-            val decoratedStore: Store<State> = object : Store<State> {
+            val decoratedStore = object : Store<State> {
                 override val coroutineContext = store.coroutineContext
                 override val state = store.state
                 override val dispatch: Dispatcher get() = dispatch
             }
+
             val originDispatch: Dispatcher = store.dispatch
-            val chain: List<DispatchChain> = middlewares.map { middleware: Middleware<State> ->
-                middleware.chainIn(store = decoratedStore)
-            }
-            dispatch = composeDispatchChain(middlewares = chain).linkWith(next = originDispatch)
+            val chain: List<DispatchChain> =
+                middlewares.map { middleware -> middleware.chainIn(decoratedStore) }
+
+            dispatch = composeDispatchChain(chain).linkWith(originDispatch)
+
             decoratedStore
         }
     }

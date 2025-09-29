@@ -44,3 +44,6 @@ include(":shared:kmp")
 include(":shared:cmp")
 
 include(":redux:core")
+include(":redux:common")
+include(":redux:logger")
+include(":redux:test")
