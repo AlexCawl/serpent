@@ -1,12 +1,12 @@
 package org.alexcawl.redux.common.common
 
 import kotlinx.coroutines.CoroutineScope
-import org.alexcawl.redux.core.Middleware
+import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.MiddlewareApplier
-import org.alexcawl.redux.core.Reducer
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.Reducer
+import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.core.StoreDispatchValidator
-import org.alexcawl.redux.core.StoreEnhancer
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import org.alexcawl.redux.core.combineReducers
 import org.alexcawl.redux.core.composeEnhancers
 import org.alexcawl.redux.core.createStore

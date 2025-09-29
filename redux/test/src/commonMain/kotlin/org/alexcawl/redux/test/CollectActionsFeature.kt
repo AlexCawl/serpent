@@ -5,12 +5,12 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.alexcawl.redux.common.common.ReduxFeature
-import org.alexcawl.redux.core.DispatchChain
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.Middleware
-import org.alexcawl.redux.core.Store
-import org.alexcawl.redux.core.StoreCreator
-import org.alexcawl.redux.core.StoreEnhancer
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.CoroutineContext.Element
 
@@ -27,7 +27,7 @@ private class CaptureActionsStoreEnhancer<State>: StoreEnhancer<State> {
 
     override fun enhance(storeCreator: StoreCreator<State>): StoreCreator<State> {
         return StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
-            val store = storeCreator(reducer, initialState, en)
+            val store = storeCreator.create(reducer, initialState, en)
             object: Store<State> {
                 override val coroutineContext = store.coroutineContext + StoreActionsCollector()
                 override val state = store.state

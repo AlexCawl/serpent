@@ -3,7 +3,7 @@
 package org.alexcawl.redux.common.common
 
 import org.alexcawl.redux.common.common.slice.AppState
-import org.alexcawl.redux.core.Middleware
+import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.MiddlewareDispatchForActionType
 import org.alexcawl.redux.core.MiddlewareForActionType
 

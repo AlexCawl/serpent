@@ -3,7 +3,7 @@ package org.alexcawl.redux.common.common.slice
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.Store
 import kotlin.reflect.KClass
 
 public fun <Slice: Any> AppState.slice(sliceType: KClass<Slice>): Slice {

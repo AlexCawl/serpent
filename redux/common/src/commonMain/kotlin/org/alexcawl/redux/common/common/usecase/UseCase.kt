@@ -2,7 +2,7 @@
 
 package org.alexcawl.redux.common.common.usecase
 
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.Store
 
 public interface UseCase<Action: Any, R: Any> {
     public suspend fun execute(action: Action): R

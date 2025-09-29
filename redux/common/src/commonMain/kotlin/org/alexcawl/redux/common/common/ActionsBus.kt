@@ -12,10 +12,10 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import org.alexcawl.redux.core.Middleware
-import org.alexcawl.redux.core.Store
-import org.alexcawl.redux.core.StoreCreator
-import org.alexcawl.redux.core.StoreEnhancer
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import kotlin.coroutines.CoroutineContext
 
 public suspend inline fun <reified Action> waitAction(): Action =
@@ -36,7 +36,7 @@ public fun CoroutineContext.requireActionBus(): Flow<Any> =
 internal fun <State> ActionsBusEnhancer(): StoreEnhancer<State> {
     return StoreEnhancer { storeCreator ->
         StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
-            val store = storeCreator(reducer, initialState, en)
+            val store = storeCreator.create(reducer, initialState, en)
             object : Store<State> {
                 override val coroutineContext = store.coroutineContext + ActionsBusHolder()
                 override val state = store.state

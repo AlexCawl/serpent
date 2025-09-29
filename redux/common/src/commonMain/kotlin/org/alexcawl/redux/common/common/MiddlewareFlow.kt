@@ -4,10 +4,10 @@ package org.alexcawl.redux.common.common
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import org.alexcawl.redux.core.DispatchChain
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.Middleware
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.core.launchIn
 
 public typealias UpstreamDecoratorForActionType<State, Action> = (store: Store<State>, upstream: Flow<Action>) -> Flow<Any>

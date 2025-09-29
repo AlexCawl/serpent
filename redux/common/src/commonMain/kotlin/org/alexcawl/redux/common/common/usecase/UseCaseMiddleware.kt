@@ -2,10 +2,10 @@
 
 package org.alexcawl.redux.common.common.usecase
 
-import org.alexcawl.redux.core.DispatchChain
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.Middleware
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
 import kotlin.reflect.KClass
 
 public inline fun <State: Any, reified Action: Any> UseCaseMiddleware(

@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.withContext
 import org.alexcawl.redux.core.AsyncActionExecutionContext
-import org.alexcawl.redux.core.Dispatcher
+import org.alexcawl.redux.core.definition.Dispatcher
 import org.alexcawl.redux.core.MiddlewareDispatch
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.Store
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.coroutineContext
 import kotlin.jvm.JvmStatic

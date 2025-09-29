@@ -2,6 +2,11 @@
 
 package org.alexcawl.redux.core
 
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
+
 public typealias MiddlewareDispatchForActionType<State, Action> =
     suspend (store: Store<State>, next: Dispatcher, action: Action) -> Any
 

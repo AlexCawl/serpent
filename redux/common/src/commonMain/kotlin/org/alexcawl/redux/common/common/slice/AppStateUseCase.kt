@@ -5,7 +5,7 @@ package org.alexcawl.redux.common.common.slice
 import org.alexcawl.redux.common.common.usecase.StoreUseCase
 import org.alexcawl.redux.common.common.usecase.UseCaseMiddleware
 import org.alexcawl.redux.common.common.usecase.UseCaseMiddlewareBuilder
-import org.alexcawl.redux.core.Middleware
+import org.alexcawl.redux.core.definition.Middleware
 
 public typealias AppStateUseCase<Action> = StoreUseCase<AppState, Action, Unit>
 

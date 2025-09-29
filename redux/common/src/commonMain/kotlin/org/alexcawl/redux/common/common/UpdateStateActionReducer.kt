@@ -2,8 +2,8 @@
 
 package org.alexcawl.redux.common.common
 
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.Reducer
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Reducer
 import org.alexcawl.redux.core.ReducerForActionType
 
 /**

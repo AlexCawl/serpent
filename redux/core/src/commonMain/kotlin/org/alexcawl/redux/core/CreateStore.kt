@@ -7,6 +7,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Reducer
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import kotlin.coroutines.CoroutineContext
 
 public fun <State> createStore(
@@ -31,21 +36,31 @@ public fun <State> createStore(
         "Store coroutineContext must contain Job int it."
     }
     if (enhancer != null) {
-        val originStoreCreator: StoreCreator<State> = StoreCreator { r, initialState, _ ->
-            createStore(coroutineContext, r, initialState)
+        val originStoreCreator: StoreCreator<State> = StoreCreator { reducer: Reducer<State>, initialState: State, _: StoreEnhancer<State>? ->
+            createStore(
+                coroutineContext = coroutineContext,
+                reducer = reducer,
+                preloadedState = initialState,
+            )
         }
-        val decoratedStoreCreator = enhancer.enhance(originStoreCreator)
-        return decoratedStoreCreator.invoke(reducer, preloadedState, null)
+        val decoratedStoreCreator: StoreCreator<State> = enhancer.enhance(storeCreator = originStoreCreator)
+        return decoratedStoreCreator.create(
+            reducer = reducer,
+            initialState = preloadedState,
+            enhancer = null,
+        )
     }
 
-    val stateFlow = MutableStateFlow(preloadedState)
+    val stateFlow: MutableStateFlow<State> = MutableStateFlow(value = preloadedState)
 
     fun updateState(action: Any) {
-        stateFlow.update { state -> reducer(state, action) }
+        stateFlow.update { state: State ->
+            reducer(state = state, action)
+        }
     }
 
-    val dispatch = Dispatcher { action ->
-        updateState(action)
+    val dispatch = Dispatcher { action: Any ->
+        updateState(action = action)
         action
     }
 
@@ -53,5 +68,7 @@ public fun <State> createStore(
         override val coroutineContext: CoroutineContext = coroutineContext
         override val state: StateFlow<State> = stateFlow
         override val dispatch: Dispatcher = dispatch
-    }.apply { updateState(INIT_STORE) }
+    }.apply {
+        updateState(action = InitializeReduxStoreAction)
+    }
 }

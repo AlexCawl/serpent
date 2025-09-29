@@ -4,9 +4,9 @@ package org.alexcawl.redux.common.common.slice
 
 import org.alexcawl.redux.common.common.UpdateState
 import org.alexcawl.redux.common.common.updateState
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.INIT_STORE
-import org.alexcawl.redux.core.Reducer
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.InitializeReduxStoreAction
+import org.alexcawl.redux.core.definition.Reducer
 import org.alexcawl.redux.core.ReducerForActionType
 
 public typealias SliceReducer = Reducer<AppState>
@@ -21,7 +21,7 @@ public inline fun <reified Slice: Any> SliceReducer(
 
 public inline fun <reified Slice: Any> InitialSliceReducer(
     crossinline initialState: () -> Slice
-): SliceReducer = ReducerForActionType<AppState, INIT_STORE> { state, _ ->
+): SliceReducer = ReducerForActionType<AppState, InitializeReduxStoreAction> { state, _ ->
     val sliceId = state.getSliceIdFor(Slice::class)
     val stateSlice = state.slices[sliceId] as? Slice
     if (stateSlice == null) {

@@ -2,6 +2,13 @@
 
 package org.alexcawl.redux.core
 
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
+
 public typealias MiddlewareDispatch<State> = suspend (store: Store<State>, next: Dispatcher, action: Any) -> Any
 
 public fun <State> Middleware(dispatch: MiddlewareDispatch<State>): Middleware<State> =
@@ -30,7 +37,7 @@ public fun <State> Middleware(dispatch: MiddlewareDispatch<State>): Middleware<S
 public fun <State> MiddlewareApplier(middlewares: List<Middleware<State>>): StoreEnhancer<State> {
     return StoreEnhancer { storeCreator ->
         StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
-            val store = storeCreator(reducer, initialState, en)
+            val store = storeCreator.create(reducer, initialState, en)
 
             var dispatch = Dispatcher {
                 error(
@@ -54,3 +61,4 @@ public fun <State> MiddlewareApplier(middlewares: List<Middleware<State>>): Stor
         }
     }
 }
+

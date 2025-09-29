@@ -2,9 +2,9 @@
 
 package org.alexcawl.redux.common.common
 
-import org.alexcawl.redux.core.DispatchChain
-import org.alexcawl.redux.core.Dispatcher
-import org.alexcawl.redux.core.Middleware
+import org.alexcawl.redux.core.definition.DispatchChain
+import org.alexcawl.redux.core.definition.Dispatcher
+import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.composeDispatchChain
 
 public fun <State : Any> MiddlewareChain(

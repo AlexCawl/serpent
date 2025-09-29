@@ -1,6 +1,6 @@
 package org.alexcawl.redux.common.common.usecase
 
-import org.alexcawl.redux.core.Store
+import org.alexcawl.redux.core.definition.Store
 import kotlin.concurrent.Volatile
 import kotlin.reflect.KClass
 

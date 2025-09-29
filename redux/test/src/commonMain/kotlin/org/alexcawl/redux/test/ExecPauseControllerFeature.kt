@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import org.alexcawl.redux.common.common.ExecPauseController
 import org.alexcawl.redux.common.common.ReduxFeature
-import org.alexcawl.redux.core.Store
-import org.alexcawl.redux.core.StoreCreator
-import org.alexcawl.redux.core.StoreEnhancer
+import org.alexcawl.redux.core.definition.Store
+import org.alexcawl.redux.core.definition.StoreCreator
+import org.alexcawl.redux.core.definition.StoreEnhancer
 import org.alexcawl.redux.test.PauseMode.PauseOnEveryMark
 import org.alexcawl.redux.test.PauseMode.PauseOnMark
 import org.alexcawl.redux.test.PauseMode.SkipAll
@@ -72,7 +72,7 @@ private class ExecPauseControllerStoreEnhancer<State>: StoreEnhancer<State> {
 
     override fun enhance(storeCreator: StoreCreator<State>): StoreCreator<State> {
         return StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
-            val store = storeCreator(reducer, initialState, en)
+            val store = storeCreator.create(reducer, initialState, en)
             object: Store<State> {
                 override val coroutineContext = store.coroutineContext + StoreExecPauseController()
                 override val state = store.state
