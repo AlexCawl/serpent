@@ -8,7 +8,7 @@ import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.definition.MiddlewareDispatch
 import org.alexcawl.redux.core.definition.Store
 
-public fun <State> Middleware(
+public fun <State> middleware(
     dispatch: MiddlewareDispatch<State>,
 ): Middleware<State> = Middleware { store: Store<State> ->
     DispatchChain { next: Dispatcher ->

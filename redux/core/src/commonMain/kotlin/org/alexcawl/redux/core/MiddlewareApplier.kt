@@ -22,7 +22,7 @@ import org.alexcawl.redux.core.definition.StoreEnhancer
  * @param {vararg Middleware} [middlewares] The middleware chain to be applied.
  * @returns {StoreEnhancer} A store enhancer applying the middleware.
  */
-public fun <State> MiddlewareApplier(middlewares: List<Middleware<State>>): StoreEnhancer<State> {
+public fun <State> middlewareApplier(middlewares: List<Middleware<State>>): StoreEnhancer<State> {
     return StoreEnhancer { storeCreator: StoreCreator<State> ->
         StoreCreator { reducer: Reducer<State>, initialState: State, enhancer: StoreEnhancer<State>? ->
             val store: Store<State> = storeCreator.create(
@@ -40,7 +40,8 @@ public fun <State> MiddlewareApplier(middlewares: List<Middleware<State>>): Stor
             val decoratedStore: Store<State> = object : Store<State> {
                 override val coroutineContext = store.coroutineContext
                 override val state = store.state
-                override val dispatch: Dispatcher get() = dispatch
+                override val dispatch: Dispatcher
+                    get() = dispatch
             }
 
             val originDispatch: Dispatcher = store.dispatch

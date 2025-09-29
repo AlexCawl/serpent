@@ -11,7 +11,7 @@ public fun interface  MiddlewareDispatchForActionType<State, Action> {
     public suspend operator fun invoke(store: Store<State>, next: Dispatcher, action: Action): Any
 }
 
-public inline fun <State, reified Action> MiddlewareForActionType(
+public inline fun <State, reified Action> middlewareForActionType(
     middlewareDispatchForActionType: MiddlewareDispatchForActionType<State, Action>,
 ): Middleware<State> = Middleware { store: Store<State> ->
     DispatchChain { next: Dispatcher ->

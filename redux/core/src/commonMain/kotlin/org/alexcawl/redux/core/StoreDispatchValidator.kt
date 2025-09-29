@@ -66,8 +66,8 @@ public fun Store<*>.lifecycleAction(
     )
 }
 
-public fun <State> StoreDispatchValidator(): Middleware<State> =
-    Middleware { _: Store<State>, next: Dispatcher, action: Any ->
+public fun <State> storeDispatchValidator(): Middleware<State> =
+    middleware { _: Store<State>, next: Dispatcher, action: Any ->
         val isValidDispatchContext: Boolean = currentCoroutineContext()[ValidDispatchContext] != null
         if (isValidDispatchContext) {
             next.invoke(action = action)
@@ -77,5 +77,6 @@ public fun <State> StoreDispatchValidator(): Middleware<State> =
     }
 
 internal data object ValidDispatchContext : CoroutineContext.Element, CoroutineContext.Key<ValidDispatchContext> {
-    override val key: CoroutineContext.Key<*> get() = ValidDispatchContext
+    override val key: CoroutineContext.Key<*>
+        get() = ValidDispatchContext
 }

@@ -36,8 +36,8 @@ class ReduxCoreTest {
             }
         }
 
-        val applier1 = MiddlewareApplier(middlewares = listOf(middleware1))
-        val applier2 = MiddlewareApplier(middlewares = listOf(middleware2))
+        val applier1 = middlewareApplier(middlewares = listOf(middleware1))
+        val applier2 = middlewareApplier(middlewares = listOf(middleware2))
 
         assertFailsWith(IllegalStateException::class) {
             createStore(this, testReducer, TestState(), applier1)
@@ -51,7 +51,7 @@ class ReduxCoreTest {
     fun middlewares_invokes_in_right_order_from_first_to_last() = runTest {
         val callOrder = mutableListOf<String>()
         val middlewares = List(3) { i ->
-            Middleware<TestState> { _, next, action ->
+            middleware<TestState> { _, next, action ->
                 callOrder.add("$i")
                 next.invoke(action)
             }
@@ -60,7 +60,7 @@ class ReduxCoreTest {
             coroutineScope = this,
             reducer = testReducer,
             preloadedState = TestState(),
-            enhancer = MiddlewareApplier(middlewares = middlewares)
+            enhancer = middlewareApplier(middlewares = middlewares)
         )
 
         store.dispatch(TestAction.Increase)

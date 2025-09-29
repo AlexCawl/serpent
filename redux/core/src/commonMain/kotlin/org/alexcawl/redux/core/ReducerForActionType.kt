@@ -8,7 +8,7 @@ public fun interface ReducerForActionType<State, Action> {
     public operator fun invoke(state: State, action: Action): State
 }
 
-public inline fun <State, reified Action> ReducerForActionType(
+public inline fun <State, reified Action> reducerForActionType(
     reducerForActionType: ReducerForActionType<State, Action>,
 ): Reducer<State> = Reducer { state: State, action: Any ->
     if (action is Action) {

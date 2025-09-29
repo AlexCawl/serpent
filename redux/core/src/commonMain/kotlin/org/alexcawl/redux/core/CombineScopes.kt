@@ -15,5 +15,5 @@ public fun combineScopes(
         return lifecycleScope
     }
     val job = Job(parent = lifecycleScope.coroutineContext[Job.Key])
-    return CoroutineScope(dispatchScope.coroutineContext + job)
+    return CoroutineScope(context = dispatchScope.coroutineContext + job)
 }
