@@ -79,7 +79,7 @@ class ReduxCoreTest {
         data class Set(val value: Int): TestAction()
     }
 
-    private val testReducer: Reducer<TestState> = { state, action ->
+    private val testReducer: Reducer<TestState> = Reducer { state, action ->
         state.run {
             when (action) {
                 is TestAction.Increase -> copy(counter = counter + 1)

@@ -7,35 +7,11 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
+import org.alexcawl.redux.core.definition.Dispatcher
 import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.definition.Store
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
-
-public fun <State> StoreDispatchValidator(): Middleware<State> = Middleware { _, next, action ->
-    val isValidDispatchContext = currentCoroutineContext()[ValidDispatchContext] != null
-    if (isValidDispatchContext) {
-        next.invoke(action)
-    } else {
-        error("Actions must be dispatched only on store context.")
-    }
-}
-
-internal data object ValidDispatchContext: CoroutineContext.Element, CoroutineContext.Key<ValidDispatchContext> {
-    override val key: CoroutineContext.Key<*> get() = ValidDispatchContext
-}
-
-public class AsyncActionExecutionContext(
-    public val index: Int
-) : CoroutineContext.Element {
-
-    override val key: CoroutineContext.Key<*> get() = Key
-
-    public companion object Key : CoroutineContext.Key<AsyncActionExecutionContext>
-
-    override fun toString(): String =
-        "AsyncActionExecutionContext(index=$index)"
-}
 
 public fun Store<*>.launchAction(
     action: Any,
@@ -44,30 +20,6 @@ public fun Store<*>.launchAction(
 ): Job {
     return launchIn(
         context = context,
-        start = start,
-        block = { dispatch(action) },
-    )
-}
-
-/**
- * Launch new coroutine in [Store] scope with action dispatch call ([Store.dispatch]).
- *
- * Takes current coroutine context and use it as argument to new one.
- * This approach allows you to hierarchically “link” action dispatch contexts,
- * and execute actions without suspending parent coroutine until child action is done.
- *
- * This can be useful for logging the hierarchy of action calls.
- */
-public suspend inline fun Store<*>.launchActionLinked(
-    action: Any,
-    context: CoroutineContext = EmptyCoroutineContext,
-    start: CoroutineStart = CoroutineStart.DEFAULT,
-): Job {
-    val newContext = currentCoroutineContext() + context
-    val asyncActionExecutionIndex = currentCoroutineContext()[AsyncActionExecutionContext]?.index ?: 0
-
-    return launchIn(
-        context = newContext + AsyncActionExecutionContext(asyncActionExecutionIndex + 1),
         start = start,
         block = { dispatch(action) },
     )
@@ -86,30 +38,6 @@ public fun Store<*>.launchIn(
     val resultContext = context.minusKey(Job) // allow only store[Job] as parent
     return launch(
         context = resultContext + ValidDispatchContext,
-        start = start,
-        block = block
-    )
-}
-
-/**
- * Launch [block] of code in [Store] scope.
- *
- * Takes current coroutine context and use it as argument to new one.
- * This approach allows you to hierarchically “link” action dispatch contexts,
- * and execute actions without suspending parent coroutine until child action is done.
- *
- * This can be useful for logging the hierarchy of action calls.
- */
-public suspend inline fun Store<*>.launchInLinked(
-    context: CoroutineContext = EmptyCoroutineContext,
-    start: CoroutineStart = CoroutineStart.DEFAULT,
-    noinline block: suspend CoroutineScope.() -> Unit,
-): Job {
-    val newContext = currentCoroutineContext() + context
-    val asyncActionExecutionIndex = currentCoroutineContext()[AsyncActionExecutionContext]?.index ?: 0
-
-    return launchIn(
-        context = newContext + AsyncActionExecutionContext(asyncActionExecutionIndex + 1),
         start = start,
         block = block
     )
@@ -136,4 +64,18 @@ public fun Store<*>.lifecycleAction(
         start = start,
         block = { dispatch(action) },
     )
+}
+
+public fun <State> StoreDispatchValidator(): Middleware<State> =
+    Middleware { _: Store<State>, next: Dispatcher, action: Any ->
+        val isValidDispatchContext: Boolean = currentCoroutineContext()[ValidDispatchContext] != null
+        if (isValidDispatchContext) {
+            next.invoke(action = action)
+        } else {
+            error("Actions must be dispatched only on store context.")
+        }
+    }
+
+internal data object ValidDispatchContext : CoroutineContext.Element, CoroutineContext.Key<ValidDispatchContext> {
+    override val key: CoroutineContext.Key<*> get() = ValidDispatchContext
 }
