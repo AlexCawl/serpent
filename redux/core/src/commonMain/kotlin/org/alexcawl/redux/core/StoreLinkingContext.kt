@@ -8,14 +8,6 @@ import org.alexcawl.redux.core.definition.Store
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
-public data class AsyncActionExecutionContext(public val index: Int) : CoroutineContext.Element {
-    override val key: CoroutineContext.Key<*> get() = Key
-
-    public companion object Key : CoroutineContext.Key<AsyncActionExecutionContext>
-
-    override fun toString(): String = "AsyncActionExecutionContext(index=$index)"
-}
-
 /**
  * Launch new coroutine in [Store] scope with action dispatch call ([Store.dispatch]).
  *
@@ -62,4 +54,12 @@ public suspend inline fun Store<*>.launchInLinked(
         start = start,
         block = block
     )
+}
+
+public data class AsyncActionExecutionContext(public val index: Int) : CoroutineContext.Element {
+    override val key: CoroutineContext.Key<*> get() = Key
+
+    public companion object Key : CoroutineContext.Key<AsyncActionExecutionContext>
+
+    override fun toString(): String = "AsyncActionExecutionContext(index=$index)"
 }

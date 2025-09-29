@@ -37,7 +37,7 @@ public fun <State> createStore(
     }
     if (enhancer != null) {
         val originStoreCreator: StoreCreator<State> = StoreCreator { reducer: Reducer<State>, initialState: State, _: StoreEnhancer<State>? ->
-            createStore(
+            createStore<State>(
                 coroutineContext = coroutineContext,
                 reducer = reducer,
                 preloadedState = initialState,
@@ -54,7 +54,7 @@ public fun <State> createStore(
     val stateFlow: MutableStateFlow<State> = MutableStateFlow(value = preloadedState)
 
     fun updateState(action: Any) {
-        stateFlow.update { state: State ->
+        stateFlow.update<State> { state: State ->
             reducer(state = state, action)
         }
     }

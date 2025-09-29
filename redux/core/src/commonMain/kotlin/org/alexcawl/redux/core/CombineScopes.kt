@@ -4,7 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 
 /**
- * Function that creates new [kotlinx.coroutines.CoroutineScope], by binding parent job from [lifecycleScope]
+ * Function that creates new [CoroutineScope], by binding parent job from [lifecycleScope]
  * and taking coroutineContext from [dispatchScope].
  */
 public fun combineScopes(
