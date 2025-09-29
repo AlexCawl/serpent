@@ -2,11 +2,11 @@ package org.alexcawl.redux.core
 
 import org.alexcawl.redux.core.definition.Reducer
 
-public interface ReducerForActionType<State, Action> {
+public fun interface ReducerForActionType<State, Action> {
     public operator fun invoke(state: State, action: Action): State
 }
 
-public inline fun <State, reified Action> ReducerForActionType(
+public inline fun <State, reified Action> createReducerForActionType(
     reducer: ReducerForActionType<State, Action>,
 ): Reducer<State> =
     Reducer { state: State, action: Any ->

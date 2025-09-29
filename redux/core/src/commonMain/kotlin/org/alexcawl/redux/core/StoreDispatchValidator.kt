@@ -11,9 +11,9 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
 public fun <State> StoreDispatchValidator(): Middleware<State> = Middleware { _, next, action ->
-    val isValidDispatchContext = currentCoroutineContext()[ValidDispatchContext] != null
+    val isValidDispatchContext: Boolean = currentCoroutineContext()[ValidDispatchContext] != null
     if (isValidDispatchContext) {
-        next.invoke(action)
+        next.invoke(action = action)
     } else {
         error("Actions must be dispatched only on store context.")
     }
