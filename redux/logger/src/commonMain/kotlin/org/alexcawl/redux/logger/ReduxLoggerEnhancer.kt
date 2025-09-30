@@ -7,7 +7,7 @@ import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.core.definition.StoreCreator
 import org.alexcawl.redux.core.definition.StoreEnhancer
 
-public fun <State> reduxLoggerEnhancer(reduxLogger: () -> ReduxLogger): StoreEnhancer<State> {
+internal fun <State : Any> reduxLoggerEnhancer(reduxLogger: () -> ReduxLogger): StoreEnhancer<State> {
     return StoreEnhancer { storeCreator: StoreCreator<State> ->
         StoreCreator { reducer: Reducer<State>, initialState: State, enhancer: StoreEnhancer<State>? ->
             val store: Store<State> = storeCreator.create(

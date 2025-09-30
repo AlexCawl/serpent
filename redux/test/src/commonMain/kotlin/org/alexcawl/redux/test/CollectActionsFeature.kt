@@ -4,7 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.alexcawl.redux.common.common.ReduxFeature
+import org.alexcawl.redux.core.ReduxFeature
 import org.alexcawl.redux.core.definition.DispatchChain
 import org.alexcawl.redux.core.definition.Dispatcher
 import org.alexcawl.redux.core.definition.Middleware
@@ -56,7 +56,8 @@ private class StoreActionsCollector: Element {
     private val mutex = Mutex()
     private val _collectedActions = mutableListOf<Any>()
 
-    val collectedActions: List<Any> get() = _collectedActions
+    val collectedActions: List<Any>
+        get() = _collectedActions
 
     suspend fun collectAction(action: Any) {
         mutex.withLock {

@@ -11,7 +11,7 @@ import org.alexcawl.redux.core.definition.Middleware
 import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.core.middleware
 
-public fun <State> actionsBusMiddleware(): Middleware<State> {
+internal fun <State> actionsBusMiddleware(): Middleware<State> {
     return middleware<State> { store: Store<State>, next: Dispatcher, action: Any ->
         val actionsBus: MutableSharedFlow<Any> = store.actionsBusHolder.actionsBus
         val subscriptionCount: StateFlow<Int> = actionsBus.subscriptionCount

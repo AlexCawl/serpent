@@ -4,8 +4,8 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
-import org.alexcawl.redux.common.common.ExecPauseController
-import org.alexcawl.redux.common.common.ReduxFeature
+import org.alexcawl.redux.common.ExecPauseControllerContext
+import org.alexcawl.redux.core.ReduxFeature
 import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.core.definition.StoreCreator
 import org.alexcawl.redux.core.definition.StoreEnhancer
@@ -49,15 +49,15 @@ private suspend inline fun Store<*>.resumeExec(
     resumeLabel: String? = null,
     newMode: PauseMode? = null
 ) {
-    execPauseController?.resume(
+    execPauseControllerContext?.resume(
         label = resumeLabel,
         newMode = newMode
     )
 }
 
-private inline val Store<*>.execPauseController: StoreExecPauseController?
-    get() = requireNotNull(coroutineContext[ExecPauseController])
-        as? StoreExecPauseController
+private inline val Store<*>.execPauseControllerContext: StoreExecPauseControllerContext?
+    get() = requireNotNull(coroutineContext[ExecPauseControllerContext])
+        as? StoreExecPauseControllerContext
 
 private sealed interface PauseMode {
 
@@ -74,7 +74,7 @@ private class ExecPauseControllerStoreEnhancer<State>: StoreEnhancer<State> {
         return StoreCreator { reducer, initialState, en: StoreEnhancer<State>? ->
             val store = storeCreator.create(reducer, initialState, en)
             object: Store<State> {
-                override val coroutineContext = store.coroutineContext + StoreExecPauseController()
+                override val coroutineContext = store.coroutineContext + StoreExecPauseControllerContext()
                 override val state = store.state
                 override val dispatch = store.dispatch
             }
@@ -82,7 +82,7 @@ private class ExecPauseControllerStoreEnhancer<State>: StoreEnhancer<State> {
     }
 }
 
-private class StoreExecPauseController: ExecPauseController {
+private class StoreExecPauseControllerContext: ExecPauseControllerContext {
 
     private val pauseMode = MutableStateFlow<PauseMode>(SkipAll)
     private val pauses = mutableListOf<PauseMark>()

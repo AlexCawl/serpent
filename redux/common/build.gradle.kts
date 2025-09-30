@@ -5,5 +5,11 @@ plugins {
 }
 
 commonMainDependencies {
+    implementation(projects.redux.actionBus)
+    implementation(projects.redux.appState)
     implementation(projects.redux.core)
+    implementation(projects.redux.exceptionHandler)
+    implementation(projects.redux.logger)
+    implementation(projects.redux.updateState)
+    implementation(projects.redux.useCase)
 }

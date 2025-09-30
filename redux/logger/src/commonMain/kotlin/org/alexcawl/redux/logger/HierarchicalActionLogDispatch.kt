@@ -10,7 +10,7 @@ import org.alexcawl.redux.core.launch.AsyncActionExecutionContext
 import org.alexcawl.redux.core.launch.asyncActionExecutionContext
 import kotlin.jvm.JvmStatic
 
-public class HierarchicalActionLogDispatch<State>(
+internal class HierarchicalActionLogDispatch<State>(
     private val tag: String,
     private val indentStr: String = "|",
     private val indentSpaceLen: Int = 5,
