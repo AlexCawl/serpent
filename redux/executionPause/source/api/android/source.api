@@ -1,0 +1,22 @@
+public abstract interface class org/alexcawl/redux/executionPause/ExecutionPauseControllerContext : kotlin/coroutines/CoroutineContext$Element {
+	public static final field ExecutionPauseControllerContextKey Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext$ExecutionPauseControllerContextKey;
+	public fun getKey ()Lkotlin/coroutines/CoroutineContext$Key;
+	public abstract fun pause (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/alexcawl/redux/executionPause/ExecutionPauseControllerContext$DefaultImpls {
+	public static fun fold (Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public static fun get (Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
+	public static fun getKey (Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext;)Lkotlin/coroutines/CoroutineContext$Key;
+	public static fun minusKey (Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
+	public static fun plus (Lorg/alexcawl/redux/executionPause/ExecutionPauseControllerContext;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+}
+
+public final class org/alexcawl/redux/executionPause/ExecutionPauseControllerContext$ExecutionPauseControllerContextKey : kotlin/coroutines/CoroutineContext$Key {
+}
+
+public final class org/alexcawl/redux/executionPause/PauseMarkKt {
+	public static final fun pauseMark (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun pauseMark$default (Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+

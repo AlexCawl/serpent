@@ -9,8 +9,8 @@ import org.alexcawl.redux.appState.AppStateReduxFeature
 import org.alexcawl.redux.core.ReduxFeature
 import org.alexcawl.redux.core.createStoreWithFeatures
 import org.alexcawl.redux.core.definition.Store
-import org.alexcawl.redux.exceptionHandler.UncaughtExceptionHandlerFeature
 import org.alexcawl.redux.exceptionHandler.UncaughtExceptionHandler
+import org.alexcawl.redux.exceptionHandler.UncaughtExceptionHandlerFeature
 import org.alexcawl.redux.logger.ActionLogSerializer
 import org.alexcawl.redux.logger.ReduxLogger
 import org.alexcawl.redux.logger.ReduxLoggerFeature
@@ -40,7 +40,7 @@ internal class AppStoreBuilderImpl : AppStoreBuilder {
     }
 
     override fun reduxLogger(logger: ReduxLogger) {
-        TODO("Not yet implemented")
+        reduxLogger = logger
     }
 
     override fun actionLogTag(tag: String) {

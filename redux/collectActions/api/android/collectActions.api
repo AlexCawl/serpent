@@ -1,0 +1,14 @@
+public final class org/alexcawl/redux/collectActions/ActionAssertsKt {
+	public static final fun assertActionDispatched (Lorg/alexcawl/redux/core/definition/Store;Ljava/lang/Object;)V
+	public static final fun assertActionNotDispatched (Lorg/alexcawl/redux/core/definition/Store;Ljava/lang/Object;)V
+	public static final fun assertActionOfTypeDispatched (Lorg/alexcawl/redux/core/definition/Store;Lkotlin/reflect/KClass;)V
+	public static final fun assertActionOfTypeNotDispatched (Lorg/alexcawl/redux/core/definition/Store;Lkotlin/reflect/KClass;)V
+}
+
+public final class org/alexcawl/redux/collectActions/CollectActionsFeature : org/alexcawl/redux/core/ReduxFeature {
+	public fun <init> ()V
+	public fun getEnhancer ()Lorg/alexcawl/redux/core/definition/StoreEnhancer;
+	public fun getMiddleware ()Lorg/alexcawl/redux/core/definition/Middleware;
+	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
+}
+

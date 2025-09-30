@@ -1,24 +1,36 @@
-public abstract interface class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler : kotlinx/coroutines/CoroutineExceptionHandler {
+public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionFlowKt {
+	public static final fun getUncaughtExceptionFlow (Lorg/alexcawl/redux/core/definition/Store;)Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public abstract interface class org/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler : kotlinx/coroutines/CoroutineExceptionHandler {
 	public abstract fun getUncaughtExceptionFlow ()Lkotlinx/coroutines/flow/StateFlow;
 }
 
-public final class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler$DefaultImpls {
-	public static fun fold (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
-	public static fun get (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
-	public static fun minusKey (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
-	public static fun plus (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler$Default : org/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler {
+	public static final field INSTANCE Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler$Default;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun fold (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public fun get (Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
+	public fun getKey ()Lkotlin/coroutines/CoroutineContext$Key;
+	public fun getUncaughtExceptionFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun handleException (Lkotlin/coroutines/CoroutineContext;Ljava/lang/Throwable;)V
+	public fun hashCode ()I
+	public fun minusKey (Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
+	public fun plus (Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+	public fun toString ()Ljava/lang/String;
 }
 
-public final class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandlerFeature : org/alexcawl/redux/core/ReduxFeature {
-	public fun <init> ()V
-	public fun <init> (Lkotlin/jvm/functions/Function0;)V
-	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler$DefaultImpls {
+	public static fun fold (Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public static fun get (Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
+	public static fun minusKey (Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
+	public static fun plus (Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+}
+
+public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionHandlerFeature : org/alexcawl/redux/core/ReduxFeature {
+	public fun <init> (Lorg/alexcawl/redux/exceptionHandler/UncaughtExceptionHandler;)V
 	public fun getEnhancer ()Lorg/alexcawl/redux/core/definition/StoreEnhancer;
 	public fun getMiddleware ()Lorg/alexcawl/redux/core/definition/Middleware;
 	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
-}
-
-public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionFlowKt {
-	public static final fun getUncaughtExceptionFlow (Lorg/alexcawl/redux/core/definition/Store;)Lkotlinx/coroutines/flow/StateFlow;
 }
 

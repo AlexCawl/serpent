@@ -1,3 +1,15 @@
+public abstract interface class org/alexcawl/redux/logger/ActionLogSerializer {
+	public abstract fun serialize (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class org/alexcawl/redux/logger/ActionLogSerializer$Default : org/alexcawl/redux/logger/ActionLogSerializer {
+	public static final field INSTANCE Lorg/alexcawl/redux/logger/ActionLogSerializer$Default;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun serialize (Ljava/lang/Object;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class org/alexcawl/redux/logger/ReduxLogger {
 	public static final field Companion Lorg/alexcawl/redux/logger/ReduxLogger$Companion;
 	public abstract fun log (Lorg/alexcawl/redux/logger/ReduxLogger$Level;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
@@ -37,6 +49,14 @@ public final class org/alexcawl/redux/logger/ReduxLogger$Level : java/lang/Enum 
 	public static fun values ()[Lorg/alexcawl/redux/logger/ReduxLogger$Level;
 }
 
+public final class org/alexcawl/redux/logger/ReduxLogger$Stub : org/alexcawl/redux/logger/ReduxLogger {
+	public static final field INSTANCE Lorg/alexcawl/redux/logger/ReduxLogger$Stub;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun log (Lorg/alexcawl/redux/logger/ReduxLogger$Level;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class org/alexcawl/redux/logger/ReduxLoggerExtKt {
 	public static final fun d (Lorg/alexcawl/redux/logger/ReduxLogger;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 	public static synthetic fun d$default (Lorg/alexcawl/redux/logger/ReduxLogger;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
@@ -73,8 +93,7 @@ public final class org/alexcawl/redux/logger/ReduxLoggerExtKt {
 }
 
 public final class org/alexcawl/redux/logger/ReduxLoggerFeature : org/alexcawl/redux/core/ReduxFeature {
-	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
-	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lorg/alexcawl/redux/logger/ReduxLogger;Lorg/alexcawl/redux/logger/ActionLogSerializer;)V
 	public fun getEnhancer ()Lorg/alexcawl/redux/core/definition/StoreEnhancer;
 	public fun getMiddleware ()Lorg/alexcawl/redux/core/definition/Middleware;
 	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;

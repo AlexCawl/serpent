@@ -26,10 +26,14 @@ public fun Store<*>.assertActionNotDispatched(action: Any) {
 }
 
 public inline fun <reified T> Store<*>.assertActionOfTypeDispatched() {
+    assertActionOfTypeNotDispatched(actionClass = T::class)
+}
+
+public fun Store<*>.assertActionOfTypeDispatched(actionClass: KClass<*>) {
     assertTrue(
-        message = "Action of type ${T::class} was not dispatched."
+        message = "Action of type $actionClass was not dispatched."
     ) {
-        collectedActions().any { it is T }
+        collectedActions().any { actionClass.isInstance(value = it) }
     }
 }
 
