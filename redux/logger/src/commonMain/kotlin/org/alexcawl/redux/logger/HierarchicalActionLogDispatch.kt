@@ -20,9 +20,9 @@ internal class HierarchicalActionLogDispatch<State>(
 ) : MiddlewareDispatch<State> {
 
     private val fullIndentStr = buildString {
-        append(value = indentStr)
+        append(indentStr)
         repeat(times = indentSpaceLen) {
-            append(value = " ")
+            append(" ")
         }
     }
 
@@ -35,16 +35,16 @@ internal class HierarchicalActionLogDispatch<State>(
         val indent: String = buildString {
             repeat(times = currentDepth) { index: Int ->
                 if (index == 0 && asyncActionExecutionContext != null) {
-                    append(value = indentStr)
-                    append(value = asyncActionIndentStr)
+                    append(indentStr)
+                    append(asyncActionIndentStr)
                     repeat(times = asyncActionExecutionContext.index) {
-                        append(value = asyncActionIndentSpaceStr)
+                        append(asyncActionIndentSpaceStr)
                     }
                     repeat(times = indentSpaceLen - asyncActionExecutionContext.index - 1) {
-                        append(value = " ")
+                        append(" ")
                     }
                 } else {
-                    append(value = fullIndentStr)
+                    append(fullIndentStr)
                 }
             }
         }

@@ -9,3 +9,7 @@ commonMainDependencies {
     implementation(projects.redux.core)
     implementation(projects.redux.common)
 }
+
+android {
+    namespace = "org.alexcawl.redux.test"
+}

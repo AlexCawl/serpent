@@ -7,6 +7,7 @@ common-kotlinSerialization = "1.8.1"
 common-compose = "1.9.0"
 common-skiko = "0.8.19"
 common-lifecycle = "2.9.4"
+common-binaryCompatibilityValidator = "0.18.1"
 
 # [versions.common.test]
 # ...
@@ -140,6 +141,7 @@ gradleplugin-composeMultiplatform = { module = "org.jetbrains.compose:compose-gr
 gradleplugin-composeCompiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "common-kotlinLanguage" }
 gradleplugin-kotlinSerialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "common-kotlinLanguage" }
 gradleplugin-detekt = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "util-detekt" }
+gradleplugin-binaryCompatibilityValidator = { module = "org.jetbrains.kotlinx:binary-compatibility-validator", version.ref = "common-binaryCompatibilityValidator" }
 
 [bundles]
 # ...
@@ -175,3 +177,4 @@ androidLibrary = { id = "com.android.library", version.ref = "android-agp" }
 
 # ======================================= [plugins.util] ===========================================
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "util-detekt" }
+binaryCompatibilityValidator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "common-binaryCompatibilityValidator" }

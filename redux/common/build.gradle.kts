@@ -13,3 +13,7 @@ commonMainDependencies {
     implementation(projects.redux.updateState)
     implementation(projects.redux.useCase)
 }
+
+android {
+    namespace = "org.alexcawl.redux.common"
+}

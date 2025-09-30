@@ -7,3 +7,7 @@ plugins {
 commonMainDependencies {
     implementation(projects.redux.core)
 }
+
+android {
+    namespace = "org.alexcawl.redux.logger"
+}
