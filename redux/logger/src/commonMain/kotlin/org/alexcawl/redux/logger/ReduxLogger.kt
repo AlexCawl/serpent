@@ -40,4 +40,8 @@ public interface ReduxLogger {
             reduxLogger()?.f(tag = tag, msg = msg, params = params)
         }
     }
+
+    public data object Stub : ReduxLogger {
+        override fun log(level: Level, tag: String, msg: String, params: Map<String, Any>?): Unit = Unit
+    }
 }

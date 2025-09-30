@@ -5,9 +5,9 @@ plugins {
 }
 
 commonMainDependencies {
-    implementation(libs.libraries.common.kotlinTest)
-    implementation(projects.redux.core)
-    implementation(projects.redux.common)
+    api(projects.redux.common)
+    api(projects.redux.executionPause.test)
+    api(projects.redux.collectActions)
 }
 
 android {

@@ -7,7 +7,7 @@ import org.alexcawl.redux.core.definition.Store
 public val Store<*>.uncaughtExceptionFlow: StateFlow<Throwable?>
     get() {
         val exceptionHandler: CoroutineExceptionHandler? = coroutineContext[CoroutineExceptionHandler.Key]
-        require(exceptionHandler is StoreUncaughtExceptionHandler) {
+        require(exceptionHandler is UncaughtExceptionHandler) {
             "StoreUncaughtExceptionHandler must be registered on store context in order to get 'uncaughtExceptionFlow'."
         }
         return exceptionHandler.uncaughtExceptionFlow

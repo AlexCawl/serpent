@@ -9,5 +9,5 @@ commonMainDependencies {
 }
 
 android {
-    namespace = "org.alexcawl.redux.actionBus"
+    namespace = "org.alexcawl.redux.executionPause"
 }

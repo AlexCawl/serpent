@@ -1,14 +1,19 @@
-package org.alexcawl.redux.test
+package org.alexcawl.redux.collectActions
 
 import org.alexcawl.redux.core.definition.Store
+import kotlin.reflect.KClass
 import kotlin.test.assertContains
 import kotlin.test.assertTrue
 
 public inline fun <reified T> Store<*>.assertActionOfTypeNotDispatched() {
+    assertActionOfTypeNotDispatched(actionClass = T::class)
+}
+
+public fun Store<*>.assertActionOfTypeNotDispatched(actionClass: KClass<*>) {
     assertTrue(
-        message = "Action of type ${T::class} was dispatched."
+        message = "Action of type $actionClass was dispatched."
     ) {
-        collectedActions().none { it is T }
+        collectedActions().none { actionClass.isInstance(value = it) }
     }
 }
 

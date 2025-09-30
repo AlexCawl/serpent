@@ -1,8 +1,6 @@
-package org.alexcawl.redux.common
+package org.alexcawl.redux.executionPause
 
 import kotlinx.coroutines.currentCoroutineContext
-import kotlin.coroutines.CoroutineContext.Element
-import kotlin.coroutines.CoroutineContext.Key
 
 /**
  * Suspend execution until manual resume.
@@ -18,14 +16,6 @@ import kotlin.coroutines.CoroutineContext.Key
  * Use it wisely! Only if code can't be refactored easily to test it.
  */
 public suspend fun pauseMark(label: String? = null) {
-    currentCoroutineContext()[ExecPauseControllerContext]
+    currentCoroutineContext()[ExecutionPauseControllerContext]
         ?.pause(label = label)
-}
-
-public interface ExecPauseControllerContext: Element {
-    public companion object ExecPauseControllerContextKey: Key<ExecPauseControllerContext>
-
-    override val key: Key<*> get() = ExecPauseControllerContext
-
-    public suspend fun pause(label: String?)
 }

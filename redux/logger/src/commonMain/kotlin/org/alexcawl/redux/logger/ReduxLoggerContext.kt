@@ -8,7 +8,7 @@ import kotlin.coroutines.CoroutineContext.Element
 import kotlin.coroutines.CoroutineContext.Key
 
 internal data class ReduxLoggerContext(
-    private val reduxLogger: () -> ReduxLogger,
+    private val reduxLogger: ReduxLogger,
 ) : ReduxLogger, Element {
 
     override val key: Key<*> = ReduxLoggerContextKey
@@ -16,7 +16,7 @@ internal data class ReduxLoggerContext(
     companion object ReduxLoggerContextKey : Key<ReduxLoggerContext>
 
     override fun log(level: Level, tag: String, msg: String, params: Map<String, Any>?) {
-        reduxLogger().log(level = level, tag = tag, msg = msg, params = params)
+        reduxLogger.log(level = level, tag = tag, msg = msg, params = params)
     }
 }
 

@@ -12,11 +12,11 @@ import kotlin.jvm.JvmStatic
 
 internal class HierarchicalActionLogDispatch<State>(
     private val tag: String,
+    private val actionToString: (Any) -> String,
     private val indentStr: String = "|",
     private val indentSpaceLen: Int = 5,
     private val asyncActionIndentStr: String = "<",
     private val asyncActionIndentSpaceStr: String = "-",
-    private val actionToString: (Any) -> String = { action -> "[$action]" },
 ) : MiddlewareDispatch<State> {
 
     private val fullIndentStr = buildString {

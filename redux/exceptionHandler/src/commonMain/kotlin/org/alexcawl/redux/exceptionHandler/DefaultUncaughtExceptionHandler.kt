@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.update
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 
-internal class DefaultStoreUncaughtExceptionHandler:
+internal class DefaultUncaughtExceptionHandler:
     AbstractCoroutineContextElement(key = CoroutineExceptionHandler.Key),
-    StoreUncaughtExceptionHandler {
+    UncaughtExceptionHandler {
 
     private val uncaughtFlowInternal: MutableStateFlow<Throwable?> =
         MutableStateFlow<Throwable?>(value = null)
