@@ -1,0 +1,28 @@
+public final class org/alexcawl/redux/updateState/UpdateStateAction {
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lorg/alexcawl/redux/updateState/UpdateStateAction;
+	public static synthetic fun copy$default (Lorg/alexcawl/redux/updateState/UpdateStateAction;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/alexcawl/redux/updateState/UpdateStateAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClarification ()Ljava/lang/String;
+	public final fun getUpdate ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/alexcawl/redux/updateState/UpdateStateActionReducerKt {
+	public static final fun updateStateActionReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
+}
+
+public final class org/alexcawl/redux/updateState/UpdateStateFeature : org/alexcawl/redux/core/ReduxFeature {
+	public fun <init> ()V
+	public fun getEnhancer ()Lorg/alexcawl/redux/core/definition/StoreEnhancer;
+	public fun getMiddleware ()Lorg/alexcawl/redux/core/definition/Middleware;
+	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
+}
+
+public final class org/alexcawl/redux/updateState/UpdateStateKt {
+	public static final fun updateState (Lorg/alexcawl/redux/core/definition/Dispatcher;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

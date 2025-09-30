@@ -1,0 +1,50 @@
+public final class org/alexcawl/redux/appState/AppState {
+	public static final field Companion Lorg/alexcawl/redux/appState/AppState$Companion;
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lorg/alexcawl/redux/appState/AppState;
+	public static synthetic fun copy$default (Lorg/alexcawl/redux/appState/AppState;Ljava/util/Map;ILjava/lang/Object;)Lorg/alexcawl/redux/appState/AppState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSlices ()Ljava/util/Map;
+	public final fun getSlicesIds ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/alexcawl/redux/appState/AppState$Companion {
+	public final fun create (Ljava/util/Map;Ljava/util/Map;)Lorg/alexcawl/redux/appState/AppState;
+	public static synthetic fun create$default (Lorg/alexcawl/redux/appState/AppState$Companion;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lorg/alexcawl/redux/appState/AppState;
+}
+
+public abstract interface class org/alexcawl/redux/appState/AppStateReducer : org/alexcawl/redux/core/definition/Reducer {
+}
+
+public abstract interface class org/alexcawl/redux/appState/AppStateReducerForActionType : org/alexcawl/redux/core/ReducerForActionType {
+}
+
+public abstract interface class org/alexcawl/redux/appState/AppStateReduxFeature : org/alexcawl/redux/core/ReduxFeature {
+}
+
+public final class org/alexcawl/redux/appState/AppStateReduxFeature$DefaultImpls {
+	public static fun getEnhancer (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/StoreEnhancer;
+	public static fun getMiddleware (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/Middleware;
+	public static fun getReducer (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/Reducer;
+}
+
+public abstract interface class org/alexcawl/redux/appState/AppStateUseCase : org/alexcawl/redux/useCase/UseCase {
+}
+
+public final class org/alexcawl/redux/appState/CombineSlicesKt {
+	public static final fun combine (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class org/alexcawl/redux/appState/SliceIdKt {
+	public static final fun asSliceId (Lkotlin/reflect/KClass;)Ljava/lang/String;
+	public static final fun getSliceIdFor (Lorg/alexcawl/redux/appState/AppState;Lkotlin/reflect/KClass;)Ljava/lang/String;
+}
+
+public final class org/alexcawl/redux/appState/SliceKt {
+	public static final fun slice (Lorg/alexcawl/redux/appState/AppState;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+}
+

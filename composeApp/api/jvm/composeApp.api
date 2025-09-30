@@ -1,0 +1,12 @@
+public final class org/alexcawl/serpent/ComposableSingletons$MainKt {
+	public static final field INSTANCE Lorg/alexcawl/serpent/ComposableSingletons$MainKt;
+	public fun <init> ()V
+	public final fun getLambda$568490796$composeApp ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$65591742$composeApp ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class org/alexcawl/serpent/MainKt {
+	public static final fun main ()V
+	public static synthetic fun main ([Ljava/lang/String;)V
+}
+

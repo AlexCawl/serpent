@@ -1,0 +1,12 @@
+public final class org/alexcawl/serpent/shared/cmp/AppKt {
+	public static final fun App (Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class org/alexcawl/serpent/shared/cmp/ComposableSingletons$AppKt {
+	public static final field INSTANCE Lorg/alexcawl/serpent/shared/cmp/ComposableSingletons$AppKt;
+	public fun <init> ()V
+	public final fun getLambda$-1584142071$cmp_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1002111511$cmp_release ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$413061873$cmp_release ()Lkotlin/jvm/functions/Function3;
+}
+

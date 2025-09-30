@@ -1,0 +1,22 @@
+public abstract interface class org/alexcawl/redux/useCase/UseCase {
+	public abstract fun execute (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getStore ()Lorg/alexcawl/redux/core/definition/Store;
+}
+
+public abstract interface class org/alexcawl/redux/useCase/UseCaseFactory {
+	public abstract fun create (Lorg/alexcawl/redux/core/definition/Store;)Lorg/alexcawl/redux/useCase/UseCase;
+}
+
+public abstract interface class org/alexcawl/redux/useCase/UseCaseMiddlewareBuilder {
+	public abstract fun registerUseCase (Lkotlin/reflect/KClass;Lorg/alexcawl/redux/useCase/UseCaseFactory;)V
+}
+
+public final class org/alexcawl/redux/useCase/UseCaseMiddlewareKt {
+	public static final fun useCaseMiddleware (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function1;)Lorg/alexcawl/redux/core/definition/Middleware;
+}
+
+public final class org/alexcawl/redux/useCase/UseCaseSingleFactory : org/alexcawl/redux/useCase/UseCaseFactory {
+	public fun <init> (Lorg/alexcawl/redux/useCase/UseCaseFactory;)V
+	public fun create (Lorg/alexcawl/redux/core/definition/Store;)Lorg/alexcawl/redux/useCase/UseCase;
+}
+

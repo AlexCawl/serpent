@@ -1,0 +1,21 @@
+public final class org/alexcawl/serpent/shared/kmp/Greeting {
+	public fun <init> ()V
+	public final fun greet ()Ljava/lang/String;
+}
+
+public abstract interface class org/alexcawl/serpent/shared/kmp/Platform {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class org/alexcawl/serpent/shared/kmp/Platform_androidKt {
+	public static final fun getPlatform ()Lorg/alexcawl/serpent/shared/kmp/Platform;
+}
+
+public abstract interface class org/alexcawl/serpent/shared/kmp/Target {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class org/alexcawl/serpent/shared/kmp/Target_androidKt {
+	public static final fun getTarget ()Lorg/alexcawl/serpent/shared/kmp/Target;
+}
+

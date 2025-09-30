@@ -1,0 +1,27 @@
+public final class org/alexcawl/redux/common/CreateStoreWithCommonFeaturesKt {
+	public static final fun createAppStore (Ljava/util/List;Lorg/alexcawl/redux/appState/AppState;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/util/List;)Lorg/alexcawl/redux/core/definition/Store;
+	public static synthetic fun createAppStore$default (Ljava/util/List;Lorg/alexcawl/redux/appState/AppState;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/util/List;ILjava/lang/Object;)Lorg/alexcawl/redux/core/definition/Store;
+}
+
+public abstract interface class org/alexcawl/redux/common/ExecPauseControllerContext : kotlin/coroutines/CoroutineContext$Element {
+	public static final field ExecPauseControllerContextKey Lorg/alexcawl/redux/common/ExecPauseControllerContext$ExecPauseControllerContextKey;
+	public fun getKey ()Lkotlin/coroutines/CoroutineContext$Key;
+	public abstract fun pause (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/alexcawl/redux/common/ExecPauseControllerContext$DefaultImpls {
+	public static fun fold (Lorg/alexcawl/redux/common/ExecPauseControllerContext;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public static fun get (Lorg/alexcawl/redux/common/ExecPauseControllerContext;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
+	public static fun getKey (Lorg/alexcawl/redux/common/ExecPauseControllerContext;)Lkotlin/coroutines/CoroutineContext$Key;
+	public static fun minusKey (Lorg/alexcawl/redux/common/ExecPauseControllerContext;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
+	public static fun plus (Lorg/alexcawl/redux/common/ExecPauseControllerContext;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+}
+
+public final class org/alexcawl/redux/common/ExecPauseControllerContext$ExecPauseControllerContextKey : kotlin/coroutines/CoroutineContext$Key {
+}
+
+public final class org/alexcawl/redux/common/ExecPauseControllerContextKt {
+	public static final fun pauseMark (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun pauseMark$default (Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+

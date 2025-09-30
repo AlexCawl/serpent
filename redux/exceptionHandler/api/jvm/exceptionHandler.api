@@ -1,0 +1,24 @@
+public abstract interface class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler : kotlinx/coroutines/CoroutineExceptionHandler {
+	public abstract fun getUncaughtExceptionFlow ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler$DefaultImpls {
+	public static fun fold (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public static fun get (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
+	public static fun minusKey (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
+	public static fun plus (Lorg/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandler;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+}
+
+public final class org/alexcawl/redux/exceptionHandler/StoreUncaughtExceptionHandlerFeature : org/alexcawl/redux/core/ReduxFeature {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getEnhancer ()Lorg/alexcawl/redux/core/definition/StoreEnhancer;
+	public fun getMiddleware ()Lorg/alexcawl/redux/core/definition/Middleware;
+	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
+}
+
+public final class org/alexcawl/redux/exceptionHandler/UncaughtExceptionFlowKt {
+	public static final fun getUncaughtExceptionFlow (Lorg/alexcawl/redux/core/definition/Store;)Lkotlinx/coroutines/flow/StateFlow;
+}
+
