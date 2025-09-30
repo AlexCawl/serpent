@@ -12,25 +12,27 @@ import kotlin.coroutines.ContinuationInterceptor
 
 public sealed interface AppStoreBuilder {
 
-    public fun appStateFeature(appFeature: AppStateReduxFeature)
+    public fun appStateFeature(feature: AppStateReduxFeature)
 
-    public fun reduxFeature(reduxFeature: ReduxFeature<AppState>)
+    public fun reduxFeature(feature: ReduxFeature<AppState>)
 
-    public fun initialState(appState: AppState)
+    public fun initialState(state: AppState)
 
-    public fun reduxLogger(reduxLogger: ReduxLogger)
+    public fun reduxLogger(logger: ReduxLogger)
 
-    public fun actionLogTag(actionLogTag: String)
+    public fun actionLogTag(tag: String)
 
-    public fun actionLogSerializer(actionLogSerializer: ActionLogSerializer)
+    public fun actionLogSerializer(serializer: ActionLogSerializer)
 
-    public fun uncaughtExceptionHandler(uncaughtExceptionHandler: UncaughtExceptionHandler)
+    public fun uncaughtExceptionHandler(handler: UncaughtExceptionHandler)
 
-    public fun continuationInterceptor(continuationInterceptor: ContinuationInterceptor)
+    public fun continuationInterceptor(interceptor: ContinuationInterceptor)
 
     public companion object {
         public fun build(block: AppStoreBuilder.() -> Unit): Store<AppState> {
-            return AppStoreBuilderImpl().apply(block = block).build()
+            return AppStoreBuilderImpl()
+                .apply(block = block)
+                .build()
         }
     }
 }

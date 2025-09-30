@@ -13,12 +13,10 @@ import kotlin.test.assertEquals
 class ReduxTest {
     @Test
     fun test() = runTest {
-        val store: Store<AppState> = createAppStore(
-            appFeatures = listOf(),
-            initialState = AppState.create(),
-            reduxLogger = { reduxLogger },
-            dispatcher = coroutineContext[ContinuationInterceptor]!!,
-        )
+        val store: Store<AppState> = AppStoreBuilder.build {
+            reduxLogger(logger = reduxLogger)
+            continuationInterceptor(interceptor = coroutineContext[ContinuationInterceptor]!!)
+        }
         store.launchAction(SomeAction("Hello world!"))
         val action = store.waitAction<SomeAction>()
         assertEquals(

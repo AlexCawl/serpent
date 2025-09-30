@@ -35,8 +35,8 @@ internal class AppStoreBuilderImpl : AppStoreBuilder {
         reduxFeatures.add(element = feature)
     }
 
-    override fun initialState(appState: AppState) {
-        initialState = appState
+    override fun initialState(state: AppState) {
+        initialState = state
     }
 
     override fun reduxLogger(logger: ReduxLogger) {
