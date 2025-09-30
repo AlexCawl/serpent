@@ -19,12 +19,14 @@ public fun <State> createStore(
     reducer: Reducer<State>,
     preloadedState: State,
     enhancer: StoreEnhancer<State>? = null,
-): Store<State> = createStore(
-    coroutineContext = coroutineScope.coroutineContext,
-    reducer = reducer,
-    preloadedState = preloadedState,
-    enhancer = enhancer
-)
+): Store<State> {
+    return createStore(
+        coroutineContext = coroutineScope.coroutineContext,
+        reducer = reducer,
+        preloadedState = preloadedState,
+        enhancer = enhancer,
+    )
+}
 
 public fun <State> createStore(
     coroutineContext: CoroutineContext,

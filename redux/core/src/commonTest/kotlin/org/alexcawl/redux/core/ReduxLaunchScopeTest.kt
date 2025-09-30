@@ -7,6 +7,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.runTest
+import org.alexcawl.redux.core.launch.launchAction
+import org.alexcawl.redux.core.launch.launchActionLinked
+import org.alexcawl.redux.core.launch.launchIn
+import org.alexcawl.redux.core.launch.launchInLinked
+import org.alexcawl.redux.core.launch.launchLifecycleAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -133,7 +138,7 @@ class ReduxLaunchScopeTest {
         )
         val lifecycleJob = Job()
         val lifecycleScope = CoroutineScope(lifecycleJob + Dispatchers.Default)
-        val lifecycleAction = store.lifecycleAction(
+        val lifecycleAction = store.launchLifecycleAction(
             lifecycleScope = lifecycleScope,
             action = Any(),
             context = Job(), // expect that this will not take any effect

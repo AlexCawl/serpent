@@ -13,13 +13,15 @@ public fun interface  MiddlewareDispatchForActionType<State, Action> {
 
 public inline fun <State, reified Action> middlewareForActionType(
     middlewareDispatchForActionType: MiddlewareDispatchForActionType<State, Action>,
-): Middleware<State> = Middleware { store: Store<State> ->
-    DispatchChain { next: Dispatcher ->
-        Dispatcher { action: Any ->
-            if (action is Action) {
-                middlewareDispatchForActionType(store = store, next = next, action = action)
-            } else {
-                next(action = action)
+): Middleware<State> {
+    return Middleware { store: Store<State> ->
+        DispatchChain { next: Dispatcher ->
+            Dispatcher { action: Any ->
+                if (action is Action) {
+                    middlewareDispatchForActionType(store = store, next = next, action = action)
+                } else {
+                    next(action = action)
+                }
             }
         }
     }

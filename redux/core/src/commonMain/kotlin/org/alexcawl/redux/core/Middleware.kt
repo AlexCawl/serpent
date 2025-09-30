@@ -10,10 +10,12 @@ import org.alexcawl.redux.core.definition.Store
 
 public fun <State> middleware(
     dispatch: MiddlewareDispatch<State>,
-): Middleware<State> = Middleware { store: Store<State> ->
-    DispatchChain { next: Dispatcher ->
-        Dispatcher { action: Any ->
-            dispatch(store = store, next = next, action = action)
+): Middleware<State> {
+    return Middleware { store: Store<State> ->
+        DispatchChain { next: Dispatcher ->
+            Dispatcher { action: Any ->
+                dispatch(store = store, next = next, action = action)
+            }
         }
     }
 }
