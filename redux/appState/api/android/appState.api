@@ -17,24 +17,6 @@ public final class org/alexcawl/redux/appState/AppState$Companion {
 	public static synthetic fun create$default (Lorg/alexcawl/redux/appState/AppState$Companion;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lorg/alexcawl/redux/appState/AppState;
 }
 
-public abstract interface class org/alexcawl/redux/appState/AppStateReducer : org/alexcawl/redux/core/definition/Reducer {
-}
-
-public abstract interface class org/alexcawl/redux/appState/AppStateReducerForActionType : org/alexcawl/redux/core/ReducerForActionType {
-}
-
-public abstract interface class org/alexcawl/redux/appState/AppStateReduxFeature : org/alexcawl/redux/core/ReduxFeature {
-}
-
-public final class org/alexcawl/redux/appState/AppStateReduxFeature$DefaultImpls {
-	public static fun getEnhancer (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/StoreEnhancer;
-	public static fun getMiddleware (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/Middleware;
-	public static fun getReducer (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)Lorg/alexcawl/redux/core/definition/Reducer;
-}
-
-public abstract interface class org/alexcawl/redux/appState/AppStateUseCase : org/alexcawl/redux/useCase/UseCase {
-}
-
 public final class org/alexcawl/redux/appState/CombineSlicesKt {
 	public static final fun combine (Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function7;)Lkotlinx/coroutines/flow/Flow;
 }

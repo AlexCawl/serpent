@@ -3,6 +3,7 @@ package org.alexcawl.redux.appState
 import org.alexcawl.redux.core.InitializeReduxStoreAction
 import org.alexcawl.redux.core.ReducerForActionType
 import org.alexcawl.redux.core.definition.Reducer
+import org.alexcawl.redux.core.reducerForActionType
 
 public inline fun <reified Slice : Any> sliceReducer(
     reducer: Reducer<Slice>,
@@ -17,7 +18,7 @@ public inline fun <reified Slice : Any> sliceReducer(
 public inline fun <reified Slice : Any> initialSliceReducer(
     crossinline initialState: () -> Slice,
 ): AppStateReducer {
-    return appStateReducerForActionType<InitializeReduxStoreAction> { state: AppState, _: InitializeReduxStoreAction ->
+    return reducerForActionType<AppState, InitializeReduxStoreAction> { state: AppState, _: InitializeReduxStoreAction ->
         val sliceId: String = state.getSliceIdFor(sliceType = Slice::class)
         val stateSlice: Slice? = state.slices[sliceId] as? Slice
         if (stateSlice == null) {
@@ -32,20 +33,8 @@ public inline fun <reified Slice : Any> initialSliceReducer(
 public inline fun <reified Slice : Any, reified Action : Any> sliceReducerForActionType(
     reducer: ReducerForActionType<Slice, Action>,
 ): AppStateReducer {
-    return appStateReducerForActionType<Action> { state: AppState, action: Action ->
-        val sliceId: String = state.getSliceIdFor(sliceType = Slice::class)
-        val stateSlice: Slice? = state.slices[sliceId] as? Slice
-        if (stateSlice != null) {
-            val newSlice: Slice = reducer(state = stateSlice, action = action)
-            val sliceStateChanged: Boolean = stateSlice != newSlice
-            if (sliceStateChanged) {
-                val updateSliceState: Pair<String, Slice> = sliceId to newSlice
-                state.copy(slices = state.slices + updateSliceState)
-            } else {
-                state
-            }
-        } else {
-            state
-        }
+    val sliceReducer: AppStateReducer = sliceReducer<Slice> { slice: Slice, action: Any ->
+        reducer(state = slice, action = action as Action)
     }
+    return reducerForActionType<AppState, Action>(reducer = sliceReducer::invoke)
 }

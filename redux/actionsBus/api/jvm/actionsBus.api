@@ -5,9 +5,8 @@ public final class org/alexcawl/redux/actionBus/ActionsBusFeature : org/alexcawl
 	public fun getReducer ()Lorg/alexcawl/redux/core/definition/Reducer;
 }
 
-public final class org/alexcawl/redux/actionBus/RequireActionsBusKt {
-	public static final fun requireActionsBus (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static final fun requireActionsBus (Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/flow/Flow;
-	public static final fun requireActionsBus (Lorg/alexcawl/redux/core/definition/Store;)Lkotlinx/coroutines/flow/Flow;
+public final class org/alexcawl/redux/actionBus/WaitActionKt {
+	public static final fun waitAction (Lorg/alexcawl/redux/core/definition/Store;Lkotlin/reflect/KClass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun waitAction (Lorg/alexcawl/redux/core/definition/Store;Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

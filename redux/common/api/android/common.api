@@ -2,7 +2,7 @@ public abstract interface class org/alexcawl/redux/common/AppStoreBuilder {
 	public static final field Companion Lorg/alexcawl/redux/common/AppStoreBuilder$Companion;
 	public abstract fun actionLogSerializer (Lorg/alexcawl/redux/logger/ActionLogSerializer;)V
 	public abstract fun actionLogTag (Ljava/lang/String;)V
-	public abstract fun appStateFeature (Lorg/alexcawl/redux/appState/AppStateReduxFeature;)V
+	public abstract fun appStateFeature (Lorg/alexcawl/redux/core/ReduxFeature;)V
 	public abstract fun continuationInterceptor (Lkotlin/coroutines/ContinuationInterceptor;)V
 	public abstract fun initialState (Lorg/alexcawl/redux/appState/AppState;)V
 	public abstract fun reduxFeature (Lorg/alexcawl/redux/core/ReduxFeature;)V

@@ -9,7 +9,7 @@ public suspend inline fun <reified Slice: Any> Dispatcher.updateSlice(
 ): Unit = updateState<AppState>(
     clarification = Slice::class.asSliceId()
 ) {
-    updateSlice(update)
+    updateSlice<Slice>(update)
 }
 
 public inline fun <reified Slice: Any> AppState.updateSlice(

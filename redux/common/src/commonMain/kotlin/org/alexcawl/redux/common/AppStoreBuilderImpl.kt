@@ -7,7 +7,7 @@ import org.alexcawl.redux.actionBus.ActionsBusFeature
 import org.alexcawl.redux.appState.AppState
 import org.alexcawl.redux.appState.AppStateReduxFeature
 import org.alexcawl.redux.core.ReduxFeature
-import org.alexcawl.redux.core.createStoreWithFeatures
+import org.alexcawl.redux.core.createStore
 import org.alexcawl.redux.core.definition.Store
 import org.alexcawl.redux.exceptionHandler.UncaughtExceptionHandler
 import org.alexcawl.redux.exceptionHandler.UncaughtExceptionHandlerFeature
@@ -71,7 +71,7 @@ internal class AppStoreBuilderImpl : AppStoreBuilder {
             UncaughtExceptionHandlerFeature<AppState>(uncaughtExceptionHandler = uncaughtExceptionHandler),
         )
         val storeScope = CoroutineScope(Job() + continuationInterceptor)
-        return createStoreWithFeatures(
+        return createStore<AppState>(
             coroutineScope = storeScope,
             allFeatures = commonFeatures + reduxFeatures + appStateFeatures,
             initialState = initialState,
