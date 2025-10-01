@@ -3,7 +3,7 @@ package org.alexcawl.redux.core
 import org.alexcawl.redux.core.definition.DispatchChain
 import org.alexcawl.redux.core.definition.Dispatcher
 
-public fun composeDispatchChain(
+internal fun composeDispatchChain(
     middlewares: List<DispatchChain>,
 ): DispatchChain {
     return DispatchChain { next: Dispatcher ->

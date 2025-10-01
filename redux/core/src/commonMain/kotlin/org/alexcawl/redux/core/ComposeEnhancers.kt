@@ -3,7 +3,7 @@ package org.alexcawl.redux.core
 import org.alexcawl.redux.core.definition.StoreCreator
 import org.alexcawl.redux.core.definition.StoreEnhancer
 
-public fun <State> composeEnhancers(
+internal fun <State> composeEnhancers(
     enhancers: List<StoreEnhancer<State>>,
 ): StoreEnhancer<State> {
     return StoreEnhancer { storeCreator: StoreCreator<State> ->

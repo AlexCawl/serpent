@@ -2,7 +2,7 @@ package org.alexcawl.redux.core
 
 import org.alexcawl.redux.core.definition.Reducer
 
-public fun <State> composeReducers(
+internal fun <State> composeReducers(
     reducers: List<Reducer<State>>,
 ): Reducer<State> {
     return Reducer { state: State, action: Any ->

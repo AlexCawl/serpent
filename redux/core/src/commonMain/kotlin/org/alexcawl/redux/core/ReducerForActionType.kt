@@ -9,11 +9,11 @@ public fun interface ReducerForActionType<State, Action> {
 }
 
 public inline fun <State, reified Action> reducerForActionType(
-    reducerForActionType: ReducerForActionType<State, Action>,
+    reducer: ReducerForActionType<State, Action>,
 ): Reducer<State> {
     return Reducer { state: State, action: Any ->
         if (action is Action) {
-            reducerForActionType(state = state, action = action)
+            reducer(state = state, action = action)
         } else {
             state
         }

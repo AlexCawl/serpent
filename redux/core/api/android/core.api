@@ -1,29 +1,13 @@
-public final class org/alexcawl/redux/core/CombineScopesKt {
-	public static final fun combineScopes (Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/CoroutineScope;
-}
-
-public final class org/alexcawl/redux/core/ComposeDispatchChainKt {
-	public static final fun composeDispatchChain (Ljava/util/List;)Lorg/alexcawl/redux/core/definition/DispatchChain;
-}
-
-public final class org/alexcawl/redux/core/ComposeEnhancersKt {
-	public static final fun composeEnhancers (Ljava/util/List;)Lorg/alexcawl/redux/core/definition/StoreEnhancer;
-}
-
 public final class org/alexcawl/redux/core/ComposeReducersKt {
-	public static final fun composeReducers (Ljava/util/List;)Lorg/alexcawl/redux/core/definition/Reducer;
 	public static final fun plus (Lorg/alexcawl/redux/core/definition/Reducer;Lorg/alexcawl/redux/core/definition/Reducer;)Lorg/alexcawl/redux/core/definition/Reducer;
 }
 
 public final class org/alexcawl/redux/core/CreateStoreKt {
 	public static final fun createStore (Lkotlin/coroutines/CoroutineContext;Lorg/alexcawl/redux/core/definition/Reducer;Ljava/lang/Object;Lorg/alexcawl/redux/core/definition/StoreEnhancer;)Lorg/alexcawl/redux/core/definition/Store;
+	public static final fun createStore (Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ljava/lang/Object;)Lorg/alexcawl/redux/core/definition/Store;
 	public static final fun createStore (Lkotlinx/coroutines/CoroutineScope;Lorg/alexcawl/redux/core/definition/Reducer;Ljava/lang/Object;Lorg/alexcawl/redux/core/definition/StoreEnhancer;)Lorg/alexcawl/redux/core/definition/Store;
 	public static synthetic fun createStore$default (Lkotlin/coroutines/CoroutineContext;Lorg/alexcawl/redux/core/definition/Reducer;Ljava/lang/Object;Lorg/alexcawl/redux/core/definition/StoreEnhancer;ILjava/lang/Object;)Lorg/alexcawl/redux/core/definition/Store;
 	public static synthetic fun createStore$default (Lkotlinx/coroutines/CoroutineScope;Lorg/alexcawl/redux/core/definition/Reducer;Ljava/lang/Object;Lorg/alexcawl/redux/core/definition/StoreEnhancer;ILjava/lang/Object;)Lorg/alexcawl/redux/core/definition/Store;
-}
-
-public final class org/alexcawl/redux/core/CreateStoreWithFeaturesKt {
-	public static final fun createStoreWithFeatures (Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Ljava/lang/Object;)Lorg/alexcawl/redux/core/definition/Store;
 }
 
 public final class org/alexcawl/redux/core/CurrentStateKt {
@@ -32,10 +16,6 @@ public final class org/alexcawl/redux/core/CurrentStateKt {
 
 public final class org/alexcawl/redux/core/InitializeReduxStoreAction {
 	public static final field INSTANCE Lorg/alexcawl/redux/core/InitializeReduxStoreAction;
-}
-
-public final class org/alexcawl/redux/core/MiddlewareApplierKt {
-	public static final fun middlewareApplier (Ljava/util/List;)Lorg/alexcawl/redux/core/definition/StoreEnhancer;
 }
 
 public abstract interface class org/alexcawl/redux/core/MiddlewareDispatchForActionType {
